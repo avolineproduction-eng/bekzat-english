@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survival Day 3 Smoke on the Horizon</title>
+<meta name="claude:search" content="Day 3 of a one-on-one English survival-game lesson: First Conditional (if + present, will). The student follows smoke across an expedition map, chooses a route (river bridge or forest path), learns new words, recalls old and everyday words from loot crates, builds a chain reaction of if-sentences, gambles XP on review questions, crafts gear and fights the River Serpent or the Thorn Stalker and finally the Iron Warden. Progress is saved as a code.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1110;--p:#181c1a;--ln:#323a35;--ink:#eae8e1;--mut:#a09d94;--ac:#f0a830;--ok:#7fc66b;--bad:#e5534b;--cr:#62c9d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at top,#1c2420,var(--bg) 60%) fixed;color:var(--ink);font:18px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.hud b{font-family:Oswald,Impact,sans-serif;letter-spacing:.02em;margin:0 0 .4em;line-height:1.05}
+button{font:inherit;cursor:pointer;border-radius:8px;border:2px solid var(--ln);background:var(--p);color:var(--ink);padding:10px 18px;min-height:48px}
+button:hover:not(:disabled){border-color:var(--ac)}button:focus-visible{outline:3px solid var(--ac)}button:disabled{cursor:default}
+textarea{width:100%;font:15px/1.4 monospace;background:#0a0c0b;color:var(--ink);border:2px solid var(--ln);border-radius:8px;padding:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hud{position:sticky;top:0;z-index:5;background:#0a0c0bee;border-bottom:2px solid var(--ln);padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.hud b{font-size:22px;color:var(--ac);margin:0}
+.xp{flex:1 1 180px;height:14px;background:#262b28;border-radius:7px;overflow:hidden}.xp i{display:block;height:100%;background:linear-gradient(90deg,#b06a10,var(--ac));transition:width .4s}
+.res{display:flex;gap:8px;flex-wrap:wrap;font-size:15px}.res span{background:var(--p);border:1px solid var(--ln);border-radius:6px;padding:2px 9px}
+.gear{font-size:14px;color:var(--mut);flex-basis:100%}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 120px}
+.card{background:var(--p);border:2px solid var(--ln);border-radius:14px;padding:22px;margin-bottom:16px;animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(28px,4vw,40px);color:var(--ac)}h3{font-size:24px}
+.date{color:var(--mut);font-size:16px;margin:0}
+.big{font-size:clamp(21px,2.8vw,28px);line-height:1.4}
+.q{font-size:clamp(24px,3.4vw,34px);margin:8px 0 16px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.opts button{font-size:clamp(20px,2.6vw,26px);min-width:110px}
+.opts.st button{border-radius:40px;padding:16px 26px;background:#24282a;border-color:#4a5250;flex:1 1 320px;text-align:left}
+.y{border-color:var(--ok)!important;background:#24361f!important}.n{border-color:var(--bad)!important;background:#3a1f1d!important}.off{opacity:.35}
+.fb{min-height:2.2em;margin-top:12px;font-size:20px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a0c0bee;border-top:2px solid var(--ln);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nav div{display:flex;gap:8px}
+#sj{font:inherit;font-size:17px;background:var(--p);color:var(--ink);border:2px solid var(--ln);border-radius:8px;padding:8px 10px;min-height:48px;max-width:50vw;cursor:pointer}#sj:focus-visible{outline:3px solid var(--ac)}
+.go{background:var(--ac)!important;color:#1a1005!important;border-color:var(--ac)!important;font-weight:700}
+.zip{border-left:6px solid var(--cr);color:#cdeff5;font-style:italic}
+.rule{font-size:clamp(26px,3.8vw,38px);font-family:Oswald,sans-serif;margin:.2em 0}.rule em{color:var(--ac);font-style:normal}.rule u{color:var(--cr);text-decoration:none}
+.ru{color:var(--mut);font-size:19px}
+.warn{border:2px solid var(--bad);border-radius:10px;padding:10px 14px;font-size:clamp(20px,2.6vw,26px);background:#2a1715}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.item{background:#121514;border:2px solid var(--ln);border-radius:12px;padding:14px}.item.done{border-color:var(--ok)}
+.wc{text-align:left;min-height:130px}.wc b{font-family:Oswald,sans-serif;font-size:30px;display:block;color:var(--ac);letter-spacing:.12em}
+.lives{font-size:26px;color:var(--bad);letter-spacing:4px}
+.bar{height:24px;background:#262b28;border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--bad);transition:width .4s}
+.line{min-height:64px;border:2px dashed var(--ln);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:24px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols div{display:grid;gap:8px}.cols button{font-size:22px}
+.sel{border-color:var(--cr)!important;box-shadow:0 0 0 3px #62c9d840}
+.boss{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.boss svg{width:min(330px,80vw);display:block;filter:drop-shadow(0 0 18px #ff603030)}.mq{font-size:22px;font-style:italic;color:#ffb38a;border-left:5px solid var(--bad);padding-left:12px}
+#sl{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(135deg,transparent 46%,#fff 49%,#ffd9a0 50%,transparent 53%)}#sl.go{animation:sl .35s}@keyframes sl{0%{opacity:0;transform:translate(-30%,-30%)}40%{opacity:1}100%{opacity:0;transform:translate(30%,30%)}}
+#bs.lunge{animation:lg .45s}@keyframes lg{40%{transform:scale(1.25) translateY(18px)}}
+#fl{position:fixed;inset:0;background:#c0201a;opacity:0;pointer-events:none;z-index:9}#fl.go{animation:fl .5s}@keyframes fl{20%{opacity:.35}}
+body.shk{animation:sk .5s}@keyframes sk{20%,60%{transform:translate(-8px,4px)}40%,80%{transform:translate(8px,-4px)}}
+.hit{animation:sh .35s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+ol.log{font-size:clamp(20px,2.6vw,26px);line-height:1.8}.tpl{color:var(--ac)}
+.dead{border-color:var(--bad);text-align:center}.dead h2{color:var(--bad)}
+.pic{width:100%;max-height:300px;object-fit:cover;border-radius:10px;display:block;margin:6px 0 4px;border:2px solid var(--ln)}
+.cred{font-size:12px;color:#6f6a63;margin:0 0 10px}
+/* map */
+.trail{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.trail .ar{color:var(--mut);font-size:22px}
+.node{font-size:19px;min-width:150px;text-align:left;position:relative}
+.node.y{border-color:var(--ok)}.node.nx{border-color:var(--ac);box-shadow:0 0 0 3px #f0a83040;animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 7px #f0a83018}}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.lane{border:2px dashed var(--ln);border-radius:12px;padding:12px}.lane h3{font-size:20px;color:var(--cr)}
+.lane.lock{opacity:.35}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fork .item{display:flex;flex-direction:column;gap:10px}
+.fork img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+/* engine */
+.eng{display:grid;grid-template-columns:1fr 1fr;gap:12px}.eng div{display:grid;gap:8px}.eng button{font-size:20px;text-align:left}
+.out{min-height:80px;margin-top:14px;font-size:clamp(24px,3.4vw,34px);font-family:Oswald,sans-serif;background:#121514;border-radius:10px;padding:14px}
+.out .c{color:var(--cr)}.out .r{color:var(--ac)}
+/* bridge, chain, crates */
+.planks{display:flex;gap:4px;margin:6px 0 14px;height:42px;align-items:flex-end;background:linear-gradient(#0000 60%,#1d4a5a 60%);border-radius:6px;padding:0 6px}
+.planks i{flex:1;height:30px;border-radius:3px;background:#2b2f2d;border:2px dashed #46504c}
+.planks i.ok{background:#8a5a2b;border:2px solid #c48a4a}.planks i.br{background:#3a1f1d;border-color:var(--bad);transform:rotate(14deg) translateY(10px)}
+.chain{list-style:none;padding:0;margin:0 0 14px;font-size:clamp(19px,2.4vw,24px)}
+.chain li{background:#121514;border-left:5px solid var(--cr);border-radius:6px;padding:6px 12px;margin-bottom:6px}
+.chain li+li::before{content:'↓ ';color:var(--ac)}
+.crates{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.crate{min-height:96px;font-family:Oswald,sans-serif;font-size:22px;background:repeating-linear-gradient(90deg,#5a3d1e 0 18px,#4a3218 18px 20px);border-color:#8a6230}
+.crate.off{background:#121514}
+.radio{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#121514;border:2px solid var(--ln);border-radius:12px;padding:12px 16px;margin-top:10px}.radio button{font-size:22px}
+.wave{display:flex;gap:4px;align-items:center;height:40px}.wave i{width:6px;height:8px;background:var(--cr);border-radius:3px}.wave.on i{animation:wv .9s infinite ease-in-out}.wave.on i:nth-child(2n){animation-delay:.2s}.wave.on i:nth-child(3n){animation-delay:.45s}@keyframes wv{50%{height:38px}}
+.item.rare{border-color:#8a6bd8}.item.legend{border-color:var(--ac);background:linear-gradient(160deg,#2a2010,#121514)}
+.bf{font-size:18px;color:var(--cr);margin:0 0 6px}.abil{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}.abil button{font-size:17px;min-height:40px;padding:6px 12px;border-color:var(--cr)}
+#toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-20px);opacity:0;z-index:20;background:#3a1f1d;border:2px solid var(--bad);border-radius:10px;padding:10px 18px;font-size:20px;transition:.25s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}#toast.soft{background:#1c2426;border-color:var(--cr);font-size:16px}
+.dur{display:flex;gap:3px;margin:4px 0}.dur i{width:16px;height:8px;border-radius:2px;background:var(--ok)}.dur i.x{background:#3a3f3c}
+.stake{display:flex;gap:12px;flex-wrap:wrap}.stake button{flex:1 1 220px;font-size:22px}
+</style></head><body>
+<div class="hud"><b id="rank">Survivor</b><div class="xp"><i id="xpb"></i></div><span id="xpt"></span><div class="res" id="res"></div><div class="gear" id="gear"></div></div>
+<main id="m"></main><div id="fl"></div><div id="toast"></div>
+<div class="nav"><div><button id="prev">Back</button><button id="mapb">🗺 Map</button></div><select id="sj" aria-label="Go to stage"></select><button id="next" class="go">Next</button></div>
+<script>
+{
+/* ================= MONSTERS ================= */
+const MON={
+serpent:`<svg viewBox="0 0 320 250" id="bs"><defs><linearGradient id="gsk" x1="0" x2="1"><stop offset="0" stop-color="#1f5a52"/><stop offset=".5" stop-color="#3fa08a"/><stop offset="1" stop-color="#1f5a52"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="2.5"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="sc" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 Q6 0 12 10" fill="none" stroke="#0e2e2a" stroke-width="1.6"/></pattern></defs>
+<rect x="0" y="196" width="320" height="54" fill="#0f2b36"/><path d="M0 200 Q20 192 40 200 T80 200 T120 200 T160 200 T200 200 T240 200 T280 200 T320 200" stroke="#4fa3b8" stroke-width="3" fill="none"/>
+<path d="M40 210 C40 150 110 150 110 196 C110 236 190 236 190 180 C190 120 140 100 150 60" fill="none" stroke="url(#gsk)" stroke-width="34" stroke-linecap="round"/>
+<path d="M40 210 C40 150 110 150 110 196 C110 236 190 236 190 180 C190 120 140 100 150 60" fill="none" stroke="url(#sc)" stroke-width="30" stroke-linecap="round"/>
+<g fill="#2f7f70"><path d="M60 160 l-10 -22 l18 12Z"/><path d="M95 165 l6 -24 l8 20Z"/><path d="M180 130 l18 -14 l-6 22Z"/><path d="M168 96 l20 -8 l-12 18Z"/></g>
+<path d="M120 62 Q150 20 196 38 Q230 52 236 76 L198 74 Q214 88 228 104 Q188 104 160 86 Q130 82 120 62Z" fill="#2f8a78" stroke="#0e2e2a" stroke-width="3"/>
+<path d="M198 74 Q214 88 228 104 Q200 96 186 82Z" fill="#3a0c10"/>
+<g fill="#f1ead2"><path d="M202 76 l4 10 l4 -8Z"/><path d="M212 82 l3 10 l5 -7Z"/><path d="M222 92 l2 9 l5 -6Z"/></g>
+<g fill="#ffe14a" filter="url(#gl)"><ellipse cx="190" cy="52" rx="9" ry="6"/><ellipse cx="168" cy="48" rx="6" ry="4"/></g><g fill="#120a06"><rect x="188" y="46" width="3" height="12" rx="1.5"/><rect x="167" y="44" width="2" height="8" rx="1"/></g>
+<g fill="#7fd6c2" opacity=".8"><path d="M140 40 l-14 -22 l22 14Z"/><path d="M156 30 l-4 -26 l14 20Z"/><path d="M174 28 l8 -24 l4 24Z"/></g>
+<g fill="#9fe0ff" opacity=".7"><circle cx="30" cy="190" r="4"/><circle cx="120" cy="186" r="3"/><circle cx="214" cy="192" r="4"/></g></svg>`,
+stalker:`<svg viewBox="0 0 320 250" id="bs"><defs><filter id="gl"><feGaussianBlur stdDeviation="2.5"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="gt" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#3a2a18"/><stop offset="1" stop-color="#1a120a"/></radialGradient></defs>
+<ellipse cx="160" cy="240" rx="130" ry="8" fill="#000" opacity=".55"/>
+<g stroke="#2e2112" stroke-width="12" stroke-linecap="round" fill="none"><path d="M100 160 L80 210 L70 240"/><path d="M130 168 L124 240"/><path d="M200 168 L206 240"/><path d="M228 158 L248 206 L262 240"/></g>
+<path d="M70 150 C80 110 140 96 200 104 C240 108 262 128 258 156 C252 180 200 182 160 178 C120 176 66 178 70 150Z" fill="url(#gt)" stroke="#4a3620" stroke-width="3"/>
+<g stroke="#4a3620" stroke-width="3" fill="none"><path d="M96 130 Q130 120 160 132 Q190 120 230 132"/><path d="M90 156 Q140 146 170 158 Q210 148 246 158"/></g>
+<g fill="#c8b48a"><path d="M100 112 l-6 -22 l14 16Z"/><path d="M130 102 l0 -26 l10 22Z"/><path d="M162 100 l6 -28 l6 26Z"/><path d="M196 104 l12 -24 l0 26Z"/><path d="M226 112 l18 -16 l-8 22Z"/><path d="M84 160 l-20 -4 l18 -8Z"/></g>
+<path d="M60 150 C40 120 40 90 62 74 C86 58 116 70 118 96 C120 120 100 140 80 150Z" fill="#2a1d10" stroke="#4a3620" stroke-width="3"/>
+<g fill="#2a1d10" stroke="#4a3620" stroke-width="3"><path d="M56 80 L36 40 L70 70Z"/><path d="M86 66 L96 26 L106 70Z"/></g>
+<path d="M44 122 Q60 140 84 132 L70 150 Q48 146 40 128Z" fill="#120a06"/>
+<g fill="#e8dcc0"><path d="M48 128 l4 10 l4 -8Z"/><path d="M60 134 l3 10 l5 -8Z"/><path d="M72 134 l2 10 l5 -9Z"/></g>
+<g fill="#8dff5a" filter="url(#gl)"><ellipse cx="66" cy="98" rx="8" ry="5"/><ellipse cx="94" cy="96" rx="8" ry="5"/></g><g fill="#0a1a05"><circle cx="66" cy="98" r="2.5"/><circle cx="94" cy="96" r="2.5"/></g>
+<g fill="#5aa03a"><path d="M240 150 q20 -10 34 6 q-18 4 -34 -6Z"/><path d="M150 100 q10 -20 28 -18 q-8 16 -28 18Z"/></g>
+<path d="M258 150 C290 140 300 110 290 86" stroke="#2e2112" stroke-width="10" fill="none" stroke-linecap="round"/><g fill="#c8b48a"><path d="M282 120 l14 -4 l-10 12Z"/><path d="M292 96 l10 -10 l-2 14Z"/></g></svg>`,
+warden:`<svg viewBox="0 0 320 250" id="bs"><defs><linearGradient id="gi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6a5a"/><stop offset="1" stop-color="#3a302a"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="3"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<ellipse cx="160" cy="242" rx="120" ry="8" fill="#000" opacity=".6"/>
+<g fill="url(#gi)" stroke="#1e1814" stroke-width="3"><rect x="112" y="190" width="34" height="50" rx="4"/><rect x="174" y="190" width="34" height="50" rx="4"/><rect x="100" y="230" width="54" height="12" rx="3"/><rect x="166" y="230" width="54" height="12" rx="3"/></g>
+<path d="M96 92 L224 92 L236 196 L84 196Z" fill="url(#gi)" stroke="#1e1814" stroke-width="4"/>
+<g fill="#a0522d" opacity=".6"><circle cx="120" cy="150" r="9"/><circle cx="206" cy="120" r="6"/><circle cx="190" cy="172" r="8"/><circle cx="108" cy="110" r="5"/></g>
+<g fill="#2a221c"><circle cx="106" cy="104" r="3"/><circle cx="214" cy="104" r="3"/><circle cx="96" cy="186" r="3"/><circle cx="224" cy="186" r="3"/></g>
+<rect x="134" y="120" width="52" height="40" rx="6" fill="#1a1512" stroke="#5a4a3e" stroke-width="3"/><circle cx="160" cy="140" r="12" fill="#ff3020" filter="url(#gl)" opacity=".85"/>
+<g fill="url(#gi)" stroke="#1e1814" stroke-width="3"><path d="M60 86 L104 82 L100 130 L52 124Z"/><path d="M260 86 L216 82 L220 130 L268 124Z"/>
+<rect x="44" y="124" width="34" height="74" rx="6"/><rect x="242" y="124" width="34" height="74" rx="6"/></g>
+<g fill="#5a4a3e" stroke="#1e1814" stroke-width="3"><path d="M40 196 h42 v22 l-10 10 h-22 l-10 -10Z"/><path d="M238 196 h42 v22 l-10 10 h-22 l-10 -10Z"/></g>
+<g stroke="#8a7a6a" stroke-width="4" fill="none"><path d="M60 228 q-6 10 0 18"/><path d="M260 228 q6 10 0 18"/></g>
+<path d="M124 38 L196 38 L208 92 L112 92Z" fill="url(#gi)" stroke="#1e1814" stroke-width="4"/>
+<rect x="124" y="58" width="72" height="16" rx="4" fill="#120c0a"/><rect x="150" y="60" width="22" height="12" rx="3" fill="#ff3020" filter="url(#gl)"/>
+<g stroke="#2a221c" stroke-width="3"><path d="M134 82 h52"/><path d="M140 86 v6 M150 86 v6 M160 86 v6 M170 86 v6 M180 86 v6"/></g>
+<path d="M160 38 V14" stroke="#5a4a3e" stroke-width="5"/><circle cx="160" cy="12" r="6" fill="#ff3020" filter="url(#gl)"/></svg>`};
+
+/* ================= LESSON DATA ================= */
+const IMG_SMOKE='img/smoke.jpg',IMG_BRIDGE='img/bridge.jpg',IMG_FOREST='img/forest.jpg',IMG_CAMP='img/camp.jpg',IMG_TOWER='img/tower.jpg';
+const L={day:3,topic:'First Conditional',title:'Smoke on the Horizon',date:'Saturday, the twenty-sixth of December',
+words:[['smoke','дым','I can see ___ on the horizon.'],['river','река','If we follow the ___, we will find the sea.'],['bridge','мост','The ___ is old. Be careful!'],['path','тропа, тропинка','This ___ goes into the forest.'],['signal','сигнал','If we make a fire, they will see our ___.'],['danger','опасность','There is ___ in the forest. Be careful.'],['safe','безопасный','This place is ___. We can sleep here.'],['cross','переходить (через)','We will ___ the river tomorrow.']],
+ifs:['If it rains,','If we cross the river,','If Zip eats all the food,','If we make a big fire,','If the bridge breaks,','If we find Lena,'],
+thens:['we will stay in the cave.','we will be hungry.','we will fall into the water.','the plane will see our smoke.','we will reach the smoke.','she will help us.'],
+st:[
+{t:'story',n:'Briefing',icon:'📻',h:'Day 3: Smoke on the Horizon',html:`<img class="pic" src="${IMG_SMOKE}" alt="Smoke rising above a dark forest"><p class="cred">Photo: Chris LeBoutillier / Unsplash</p><p class="big">You escaped from the cave. In the morning you climb a hill and see <b>smoke</b> far away. Someone made a fire. Is it <b>Lena</b>? Or the <b>Iron Warden</b>?</p><p class="ru">Сегодня у нас карта. Ты сам выбираешь маршрут к дыму — через реку или через лес. На каждом пути свой монстр, а в конце ждёт Iron Warden. Тема: <b>First Conditional</b> — «если…, то…» про будущее. <b>Опыт обнулён — начинаем с нуля.</b> Правильно: +5 XP (в бою +10). Ошибка стоит на 5 больше: −10 XP (в бою −15) и −1 жизнь. 3 жизни на задание. Потерял все — задание заново, XP за него сгорает и ещё −20 XP. <b>Вещи ломаются</b> — следи за прочностью на верстаке.</p>`,zip:`"If you go to the smoke, I will go with you. If there is a monster, I will hide in your bag. Deal?"`},
+{t:'map',n:'Map',icon:'🗺',h:'Expedition map'},
+{t:'words',n:'Signal decoder',icon:'📡',h:'Signal decoder: new words',ru:'Рация ловит сигнал, но буквы пропали. Прочитай перевод и пример — угадай слово вслух, потом нажми на карточку и проверь.'},
+{t:'task',n:'Word check',icon:'🍖',id:'words',h:'Word check',sub:'Новые слова. Соедини, потом закончи предложения. Правильно = еда.',res:'food',items:[
+{k:'match',pairs:[['smoke','дым'],['river','река'],['bridge','мост'],['path','тропа'],['signal','сигнал'],['danger','опасность'],['safe','безопасный'],['cross','переходить']],r:3},
+{k:'mc',s:'Fire makes a lot of ___.',o:['smoke','river','path'],a:0,h:'smoke — дым'},
+{k:'mc',s:'We can\'t swim. Let\'s ___ the river on the bridge.',o:['cross','safe','signal'],a:0,h:'cross — переходить'},
+{k:'mc',s:'Is the water ___? — No! There are crocodiles!',o:['safe','danger','smoke'],a:0,h:'safe — безопасный'},
+{k:'mc',s:'A red light means ___.',o:['danger','bridge','river'],a:0,h:'danger — опасность'},
+{k:'mc',s:'Follow this ___ through the trees.',o:['path','smoke','signal'],a:0,h:'path — тропа'},
+{k:'mc',s:'Wave your jacket! It\'s a ___ for the plane.',o:['signal','bridge','cross'],a:0,h:'signal — сигнал'}]},
+{t:'task',n:'Old tracks',icon:'👣',id:'memory',h:'Old tracks: words from Day 1 and Day 2',sub:'Старые слова, которые легко забыть. Правильно = 1 кристалл.',res:'crystal',items:[
+{k:'mc',s:'«верёвка» — это…',o:['rope','robe','road'],a:0,h:'rope — верёвка'},
+{k:'mc',s:'Which one can you READ?',o:['diary','rope','bones'],a:0,h:'diary — дневник'},
+{k:'mc',s:'Which one gives LIGHT?',o:['torch','shelter','tunnel'],a:0,h:'torch — фонарик, факел'},
+{k:'mc',s:'«следы» — это…',o:['footprints','fingers','forests'],a:0,h:'footprints — следы'},
+{k:'tf',s:'A survivor is a person who died.',ok:0,fix:'A survivor is a person who is still alive.',h:'survivor — выживший'},
+{k:'mc',s:'It was raining, so we ran into the ___.',o:['shelter','noise','diary'],a:0,h:'shelter — укрытие'},
+{k:'mc',s:'hide → past:',o:['hid','hided','hidden'],a:0,h:'hide → hid'},
+{k:'mc',s:'I heard a strange ___ in the dark.',o:['noise','nose','nice'],a:0,h:'noise — шум (nose — нос)'},
+{k:'mc',s:'«обломки корабля» — это…',o:['wreck','rock','wrap'],a:0,h:'wreck — обломки'},
+{k:'mc',s:'We walked through a long dark ___.',o:['tunnel','bones','map'],a:0,h:'tunnel — тоннель'},
+{k:'mc',s:'«сбежать, спастись» — это…',o:['escape','scared','storm'],a:0,h:'escape — сбежать'}]},
+{t:'engine',n:'Choice engine',icon:'⚙️',h:'The choice engine: First Conditional'},
+{t:'task',n:'Engine test',icon:'🪵',id:'wood',h:'Engine test',sub:'Проверим формулу. Правильно = 1 дерево.',res:'wood',items:[
+{k:'mc',s:'If it ___, we will stay in the cave.',o:['rains','will rain','rain'],a:0,h:'после if — без will; it → rains'},
+{k:'mc',s:'If we cross the river, we ___ the smoke.',o:['will reach','reach','reached'],a:0,h:'вторая часть → will + V'},
+{k:'mc',s:'If Zip ___ all the food, we will be hungry.',o:['eats','eat','will eat'],a:0,h:'Zip = he → eats'},
+{k:'err',s:'If we will hurry, we will reach the smoke.',w:2,fix:'If we hurry, we will reach the smoke.',h:'после if will НЕ ставим'},
+{k:'mc',s:'If you don\'t take a torch, you ___ see anything.',o:['won\'t','don\'t','will not to'],a:0,h:'won\'t = will not'},
+{k:'tf',s:'We will see the plane if it flies over the hill.',ok:1,h:'if в середине — без запятой, всё верно'},
+{k:'mc',s:'What ___ you do if the monster comes?',o:['will','do','are'],a:0,h:'What will you do if…?'},
+{k:'build',s:'If|it|gets|dark,|we|will|make|a fire'}]},
+{t:'fork',n:'The fork',icon:'🔀',h:'The fork: river or forest?'},
+{t:'task',route:'river',n:'Fix the bridge',icon:'🌉',id:'bridge',vis:'bridge',h:'Fix the bridge',pre:`<img class="pic" src="${IMG_BRIDGE}" alt="Old wooden bridge over a river"><p class="cred">Photo: Alexander B / Unsplash</p>`,sub:'В мосту дыры. Каждое правильное предложение — новая доска. Ошибка — доска падает в реку. Правильно = 1 металл.',res:'metal',items:[
+{k:'build',s:'If|I|cross|the bridge,|I|will|find|Lena'},
+{k:'build',s:'We|won\'t|fall|if|we|walk|slowly'},
+{k:'build',s:'If|the rope|breaks,|we|will|fall|into the river'},
+{k:'build',s:'What|will|you|do|if|the bridge|breaks|?'},
+{k:'build',s:'If|Zip|is|scared,|he|will|hide|in my bag'},
+{k:'build',s:'The river|will|be|safe|if|we|stay|together'}]},
+{t:'boss',route:'river',n:'River Serpent',icon:'🐍',id:'serpent',svg:'serpent',boss:'The River Serpent',h:'Boss: the River Serpent',hits:7,sub:'На середине моста вода вскипает. Из реки поднимается змей. Правильный ответ — удар. Ошибка — змей бьёт тебя.',line:'"Sss… If you cross my river, you will never see the other side."',items:[
+{k:'mc',s:'If you ___ into the water, I will eat you!',o:['jump','will jump','jumped'],a:0,h:'после if — Present Simple'},
+{k:'mc',s:'If I hit it with my spear, it ___ away.',o:['will swim','swims','swim'],a:0,h:'результат → will + V'},
+{k:'err',s:'If the serpent will see us, it will attack.',w:3,fix:'If the serpent sees us, it will attack.',h:'после if — без will'},
+{k:'tf',s:'If we are quiet, it won\'t hear us.',ok:1,h:'всё верно'},
+{k:'mc',s:'A ___ goes over a river.',o:['bridge','path','smoke'],a:0,h:'bridge — мост'},
+{k:'mc',s:'We ___ cross the river if it is dangerous.',o:['won\'t','don\'t','aren\'t'],a:0,h:'won\'t + V'},
+{k:'mc',s:'If the water ___ cold, I won\'t swim.',o:['is','will be','are'],a:0,h:'water = it → is'},
+{k:'tf',s:'If it rains, the river will rise.',ok:1,h:'всё верно'},
+{k:'mc',s:'The serpent was sleeping when we ___ the bridge.',o:['crossed','were cross','cross'],a:0,h:'короткое действие → Past Simple'},
+{k:'mc',s:'This river is ___ than the stream near the wreck.',o:['wider','more wide','widest'],a:0,h:'wide → wider'},
+{k:'build',s:'If|you|run,|it|will|follow|you'}]},
+{t:'task',route:'forest',n:'Stepping stones',icon:'🪨',id:'stones',vis:'stones',h:'Stepping stones',pre:`<img class="pic" src="${IMG_FOREST}" alt="A misty swamp path with stepping stones">`,sub:'Тропа через болото. Только один камень держит. Выбери правильное предложение — встанешь на него. Правильно = 1 металл.',res:'metal',items:[
+{k:'mc',s:'Which stone is safe?',o:['If it rains, we will get wet.','If it will rain, we get wet.'],a:0,h:'if + Present, will + V'},
+{k:'mc',s:'Which stone is safe?',o:['If we get lost, Lena will find us.','If we will get lost, Lena finds us.'],a:0,h:'после if — без will'},
+{k:'mc',s:'Which stone is safe?',o:['I won\'t go if you don\'t come.','I don\'t go if you won\'t come.'],a:0,h:'will/won\'t — в части БЕЗ if'},
+{k:'mc',s:'Which stone is safe?',o:['What will you do if you see the monster?','What do you will do if you see the monster?'],a:0,h:'What will you do…?'},
+{k:'mc',s:'Which stone is safe?',o:['If Zip is hungry, he will eat my boots.','If Zip will be hungry, he eats my boots.'],a:0,h:'после if — Present Simple'},
+{k:'mc',s:'Which stone is safe?',o:['We will be safe if we stay on the path.','We are safe if we will stay on the path.'],a:0,h:'will — в части без if'}]},
+{t:'boss',route:'forest',n:'Thorn Stalker',icon:'🌿',id:'stalker',svg:'stalker',boss:'The Thorn Stalker',h:'Boss: the Thorn Stalker',hits:7,sub:'Ветки за спиной трещат. Это не дерево — это зверь из шипов. Правильный ответ — удар. Ошибка — он бьёт тебя.',line:'"Krrrk… If you leave the path, my thorns will find you."',items:[
+{k:'mc',s:'If you ___ the path, my thorns will catch you.',o:['leave','will leave','left'],a:0,h:'после if — Present Simple'},
+{k:'tf',s:'If we stay on the path, we will be safe.',ok:1,h:'всё верно'},
+{k:'err',s:'If it will see the fire, it will run away.',w:2,fix:'If it sees the fire, it will run away.',h:'после if — без will'},
+{k:'mc',s:'If I cut the thorns, I ___ get through.',o:['will','am','do'],a:0,h:'will + V'},
+{k:'mc',s:'There is ___ in this forest. Be careful!',o:['danger','safe','cross'],a:0,h:'danger — опасность'},
+{k:'mc',s:'We ___ find Lena if we don\'t hurry.',o:['won\'t','don\'t','not'],a:0,h:'won\'t + V'},
+{k:'build',s:'If|it|attacks,|I|will|use|my torch'},
+{k:'mc',s:'While I was cutting the thorns, it ___ my leg.',o:['grabbed','was grab','grabs'],a:0,h:'короткое действие → Past Simple'},
+{k:'mc',s:'If the path ___ dark, we will use the crystal torch.',o:['gets','will get','get'],a:0,h:'path = it → gets'},
+{k:'mc',s:'Have you ___ seen a walking tree?',o:['ever','never','already'],a:0,h:'вопрос → ever'},
+{k:'tf',s:'If he will come, I will help him.',ok:0,fix:'If he comes, I will help him.',h:'после if — без will'}]},
+{t:'task',n:'Abandoned camp',icon:'📦',id:'crates',vis:'crates',h:'Abandoned camp: loot crates',pre:`<img class="pic" src="${IMG_CAMP}" alt="An abandoned camp with a torn tent and old crates">`,sub:'Чей-то брошенный лагерь. Выбирай ящик — внутри вопрос на простые слова. Ответишь — получишь случайную добычу (1–2 ресурса).',res:'food',items:[
+{k:'mc',s:'«полотенце» — это…',o:['towel','tower','tool'],a:0,h:'towel — полотенце'},
+{k:'mc',s:'You need a ___ to open the door.',o:['key','kettle','knee'],a:0,h:'key — ключ'},
+{k:'mc',s:'I\'m ___. Can I have some water?',o:['thirsty','tired','late'],a:0,h:'thirsty — хочу пить'},
+{k:'mc',s:'The opposite of «cheap» is…',o:['expensive','empty','easy'],a:0,h:'cheap ↔ expensive'},
+{k:'mc',s:'Which word is NOT clothes?',o:['jacket','boots','scarf','spoon'],a:3,h:'spoon — ложка'},
+{k:'mc',s:'«сосед» — это…',o:['neighbour','nephew','number'],a:0,h:'neighbour — сосед'},
+{k:'mc',s:'I ___ my teeth every morning.',o:['brush','cook','sweep'],a:0,h:'brush my teeth — чистить зубы'},
+{k:'mc',s:'Can you ___ me? This bag is heavy.',o:['help','borrow','forget'],a:0,h:'help — помочь'},
+{k:'mc',s:'«пустой» — это…',o:['empty','early','easy'],a:0,h:'empty — пустой'}]},
+{t:'task',n:'Chain reaction',icon:'⛓',id:'chain',vis:'chain',h:'Chain reaction',sub:'Конец одного предложения — начало следующего. Собери цепочку до самого спасения. Правильно = 1 кристалл.',res:'crystal',items:[
+{k:'mc',s:'If we find the smoke, we ___ Lena.',o:['will find','find','found'],a:0,h:'will + V',full:'If we find the smoke, we will find Lena.'},
+{k:'mc',s:'If we find Lena, she ___ us her radio.',o:['will give','gives','give'],a:0,h:'will + V',full:'If we find Lena, she will give us her radio.'},
+{k:'mc',s:'If she ___ us her radio, we will call for help.',o:['gives','will give','give'],a:0,h:'после if — she → gives',full:'If she gives us her radio, we will call for help.'},
+{k:'mc',s:'If we call for help, a helicopter ___.',o:['will come','comes','come'],a:0,h:'will + V',full:'If we call for help, a helicopter will come.'},
+{k:'mc',s:'If a helicopter ___, we will go home!',o:['comes','will come','come'],a:0,h:'после if — Present Simple',full:'If a helicopter comes, we will go home!'},
+{k:'mc',s:'If we go home, Zip ___ very happy.',o:['will be','is','be'],a:0,h:'will be',full:'If we go home, Zip will be very happy.'},
+{k:'mc',s:'But… if the Iron Warden ___ us first, we will have to fight.',o:['finds','will find','find'],a:0,h:'после if — Present Simple',full:'But if the Iron Warden finds us first, we will have to fight.'}]},
+{t:'task',n:'Radio 1',icon:'📻',id:'radio1',vis:'listen',audio:'audio/radio1.mp3',h:'Radio message 1: SOS',pre:`<img class="pic" src="${IMG_TOWER}" alt="A woman with a radio looks at a tower and a giant robot in the smoke"><p class="big">The radio in your bag starts to crackle. A woman's voice! Listen carefully.</p>`,sub:'Аудирование. Сначала нажми ▶ и просто послушай (можно 2 раза). Потом отвечай. Слушать можно в любой момент, но каждое лишнее прослушивание −5 XP. Правильно = еда.',res:'food',items:[
+{k:'mc',s:'Who is Lena?',o:['an engineer','a pilot','a doctor'],a:0,h:'"I\'m an engineer from the ship Polaris."'},
+{k:'mc',s:'What is the name of her ship?',o:['Polaris','Pegasus','Phoenix'],a:0,h:'"…from the ship Polaris."'},
+{k:'mc',s:'Where is Lena now?',o:['on the hill, near the radio tower','in the cave','on the beach'],a:0,h:'"I\'m on the hill, near the old radio tower."'},
+{k:'mc',s:'Why did she make a big fire?',o:['so we can see the smoke','to cook fish','because she was cold'],a:0,h:'"…so you can see the smoke."'},
+{k:'mc',s:'What is the Iron Warden?',o:['a huge metal robot','a big snake','a giant spider'],a:0,h:'"It\'s a huge metal robot."'},
+{k:'mc',s:'What is its weak point?',o:['the red eye','its legs','its hands'],a:0,h:'"Its weak point is the red eye."'},
+{k:'mc',s:'If you hit the eye, it will…',o:['stop for a few seconds','run away','explode'],a:0,h:'"If you hit the eye, it will stop for a few seconds."'},
+{k:'mc',s:'Why must we NOT come at night?',o:['The robot will see our torch.','The river is cold.','Lena will be asleep.'],a:0,h:'"If it gets dark, the robot will see your torch."'},
+{k:'mc',s:'What must we bring?',o:['food','a rope','a battery'],a:0,h:'"Bring some food."'},
+{k:'mc',s:'How long hasn\'t she eaten?',o:['two days','two hours','a week'],a:0,h:'"I haven\'t eaten for two days."'}]},
+{t:'task',n:'Radio 2',icon:'🔋',id:'radio2',vis:'listen',bet:1,audio:'audio/radio2.mp3',h:'Radio message 2: the dying battery',pre:`<p class="big">Lena calls again. Her battery is almost dead — this message is short and fast!</p>`,sub:'Аудирование. Послушай, потом решай: правда или нет. Перед каждым ответом — ставка: Safe +5/−10 XP или Risky +15/−20 XP. Лишнее прослушивание −5 XP. Правильно = 1 дерево.',res:'wood',items:[
+{k:'tf',s:'The radio battery is full.',ok:0,fix:'The battery is almost dead.',h:'"…the battery is almost dead."'},
+{k:'tf',s:'If Lena talks too much, the battery will die.',ok:1,h:'"If I talk too much, the battery will die."'},
+{k:'tf',s:'The river water is very cold.',ok:1,h:'"The water is very cold."'},
+{k:'tf',s:'In the forest, we must stay on the path.',ok:1,h:'"…stay on the path. There are thorns everywhere."'},
+{k:'tf',s:'At the three big rocks, turn right.',ok:0,fix:'At the three big rocks, turn left.',h:'"When you see three big rocks, turn left."'},
+{k:'tf',s:'The tower is behind the rocks.',ok:1,h:'"The tower is behind them."'},
+{k:'tf',s:'If we find Lena, we will call a plane.',ok:0,fix:'If we find Lena, we will call a helicopter.',h:'"…we will call a helicopter."'}]},
+{t:'craft',n:'Workbench',icon:'🔨',h:'Workbench',zip:`"If you craft something big, I will carry it. Just kidding. I won't."`},
+{t:'oral',n:'Walkie-talkie',icon:'🎙',id:'oral',h:'Oral mission: walkie-talkie with Lena',ru:'Устно. Лена вышла на связь по рации. Отвечай полными предложениями с if и will. Учитель оценивает.',lines:['Lena: "What will you do if it gets dark?"','What will you do if you see the Iron Warden?','Finish: If I get a lot of money, I will…','What will you do this weekend if the weather is good? And if it rains?','Tell Lena about today: river or forest? What happened? (Past Simple, 3 sentences)','Will you help Lena if she is in danger? Why?']},
+{t:'written',n:'Written mission',icon:'✍️',id:'written',h:'Written mission: plan for tomorrow',ru:'Письменно, в тетради. Дата + 5 предложений + 4 новых слова с переводом.',lines:['<span class="tpl">Day 3. Plan for tomorrow.</span> If the weather is good, I will ...','If we find Lena, ...','If the Iron Warden comes, ...','I won\'t ... if ...','Yesterday I was ... when ...']},
+{t:'boss',n:'Iron Warden',icon:'🤖',id:'warden',svg:'warden',boss:'The Iron Warden',h:'Final boss: the Iron Warden',hits:12,pre:`<img class="pic" src="${IMG_TOWER}" alt="The radio tower and the Iron Warden">`,sub:'Дым идёт из старой радиовышки. Рядом — Лена, она в клетке. Её охраняет железный великан. Правильный ответ — удар. Ошибка — он бьёт тебя.',line:'"INTRUDER. If you take one more step, I will destroy you."',line2:'"ARMOR… DAMAGED. If I fall… the radio… will be yours. ERROR. ERROR."',items:[
+{k:'mc',s:'If you ___ one more step, I will destroy you.',o:['take','will take','took'],a:0,h:'после if — Present Simple'},
+{k:'mc',s:'If I break its red eye, it ___ see us.',o:['won\'t','doesn\'t','isn\'t'],a:0,h:'won\'t + V'},
+{k:'err',s:'If we will run, it will catch us.',w:2,fix:'If we run, it will catch us.',h:'после if — без will'},
+{k:'tf',s:'We will win if we fight together.',ok:1,h:'всё верно'},
+{k:'mc',s:'Smoke is a ___ — someone is near!',o:['signal','bridge','river'],a:0,h:'signal — сигнал'},
+{k:'build',s:'If|you|let|Lena go,|we|will|leave|your tower'},
+{k:'mc',s:'I ___ for Lena when the Warden attacked.',o:['was looking','looked','were looking'],a:0,h:'длинное действие → was + V-ing'},
+{k:'mc',s:'What ___ you do if it catches Zip?',o:['will','do','are'],a:0,h:'What will you do…?'},
+{k:'err',s:'If the robot fall, we will be safe.',w:3,fix:'If the robot falls, we will be safe.',h:'the robot = it → falls'},
+{k:'mc',s:'Is this place ___? — No, it\'s dangerous.',o:['safe','smoke','path'],a:0,h:'safe — безопасный'},
+{k:'mc',s:'The Warden is ___ monster on the island.',o:['the biggest','the bigger','biggest'],a:0,h:'самый большой → the biggest'},
+{k:'tf',s:'If it doesn\'t rain, the fire will burn all night.',ok:1,h:'всё верно'},
+{k:'mc',s:'We have ___ beaten two monsters today!',o:['already','yet','ever'],a:0,h:'already — уже'},
+{k:'mc',s:'If the Warden falls, we ___ the radio.',o:['will get','get','got'],a:0,h:'will + V'},
+{k:'mc',s:'We must ___ the river before night.',o:['cross','safe','danger'],a:0,h:'cross — переходить'}]},
+{t:'end',n:'Debrief',icon:'🏁',h:'Day 3 complete',zip:`"Lena is free! She says the radio works… if we find a battery. Here we go again."`,next:'Day 4 — The Radio: вызываем спасателей.'}]};
+
+/* ================= ENGINE ================= */
+const RANKS=[[0,'Survivor'],[150,'Scout'],[300,'Warrior'],[500,'Champion'],[800,'Legend'],[1100,'Mythic']];
+const RECIPES=[['Stone Knife',{wood:3},1],['Wooden Shield',{wood:3},1],['Metal Spear',{wood:2,metal:3},1],['Iron Armor',{metal:2,crystal:2},1],['Crystal Torch',{crystal:3},1],['Climbing Hook',{metal:2,wood:1},1],['Bone Bow',{wood:2,crystal:2},2],['Plasma Blaster',{crystal:2,metal:1,food:3},2],['Signal Flare',{crystal:2,food:1},0],['Iron Hammer',{metal:3,wood:1},2],['Fishing Net',{wood:2,food:2},0],['Thorn Whip',{wood:2,food:1},1],['Bamboo Raft',{wood:4},0],['Iron Helmet',{metal:3},0],['Scale Shield',{metal:2,crystal:1},0],['Fire Bombs',{food:2,crystal:2,wood:1},0],['Crystal Sword',{crystal:3,metal:2},3],['Lena\'s Wrench',{metal:4,crystal:1},1],['Warden Breaker',{metal:4,crystal:3,wood:2},4]];
+const RES=['wood','metal','crystal','food'];
+const BUFF={'Stone Knife':['⚔️','Ошибка в обычном задании стоит −3 XP вместо −5.'],'Wooden Shield':['🛡','+1 жизнь в бою с боссом.'],'Metal Spear':['⚔️','Первый удар в каждом бою — двойной.'],'Iron Armor':['🛡','+1 жизнь в бою с боссом.'],'Crystal Torch':['🔦','Раз за задание: убрать один неверный вариант ответа.'],'Climbing Hook':['🪝','Раз за задание спасает: вместо гибели остаётся 1 жизнь (не в бою).'],'Bone Bow':['🏹','Комбо: каждый 3-й правильный ответ подряд в бою — двойной удар.'],'Plasma Blaster':['⚡','20% шанс критического удара (×2).'],'Signal Flare':['🔥','Раз за бой: оглушить босса — следующая ошибка не отнимет жизнь.'],'Iron Hammer':['🔨','После победы над боссом +2 металла.'],'Fishing Net':['🐟','После каждого задания +1 еда.'],'Thorn Whip':['🌿','Ошибка в бою стоит −5 XP вместо −10.'],'Bamboo Raft':['🛶','После каждого задания +1 дерево.'],'Iron Helmet':['⛑','+1 жизнь в обычных заданиях.'],'Scale Shield':['🐍','Шипы: когда босс бьёт тебя, он сам теряет половину твоего урона.'],'Fire Bombs':['💣','Босс начинает бой с −20% HP.'],'Crystal Sword':['💎','25% шанс критического удара (×2).'],'Lena\'s Wrench':['🔧','+2 XP за каждый правильный ответ везде.'],'Warden Breaker':['🤖','Против Iron Warden все удары ×2.']};
+const has=n=>S.gear.includes(n);
+const DUR={'Stone Knife':2,'Wooden Shield':3,'Metal Spear':2,'Iron Armor':5,'Crystal Torch':3,'Climbing Hook':2,'Bone Bow':2,'Plasma Blaster':2,'Signal Flare':2,'Iron Hammer':2,'Fishing Net':5,'Thorn Whip':2,'Bamboo Raft':5,'Iron Helmet':4,'Scale Shield':4,'Fire Bombs':1,'Crystal Sword':3,'Lena\'s Wrench':6,'Warden Breaker':1};
+const WEAR={'Stone Knife':'бой','Wooden Shield':'удар босса','Metal Spear':'бой','Iron Armor':'удар босса','Crystal Torch':'использование','Climbing Hook':'использование','Bone Bow':'бой','Plasma Blaster':'бой','Signal Flare':'использование','Iron Hammer':'бой','Fishing Net':'задание','Thorn Whip':'бой','Bamboo Raft':'задание','Iron Helmet':'ошибка в задании','Scale Shield':'срабатывание шипов','Fire Bombs':'бой','Crystal Sword':'бой','Lena\'s Wrench':'задание','Warden Breaker':'бой с Iron Warden'};
+const durOf=n=>S.dur[n]??DUR[n];
+function wear(n,k=1){if(!has(n))return;S.dur[n]=durOf(n)-k;if(S.dur[n]<=0){S.gear=S.gear.filter(g=>g!==n);delete S.dur[n];toast(`💥 ${n} сломался! Можно скрафтить заново.`)}else toast(`🔧 ${n}: прочность ${S.dur[n]}/${DUR[n]}`,1);hud()}
+let tt;function toast(m,soft){const t=$('toast');if(!t)return;t.textContent=m;t.className=soft?'show soft':'show';clearTimeout(tt);tt=setTimeout(()=>t.className='',soft?1600:3200)}
+function endFight(st){['Stone Knife','Metal Spear','Bone Bow','Plasma Blaster','Iron Hammer','Thorn Whip','Crystal Sword','Fire Bombs'].forEach(n=>wear(n));if(st.id==='warden')wear('Warden Breaker')}
+const hitsFor=st=>Math.max(st.hits-3,st.hits-Math.floor((dmg()-2)/3));
+const KEY='bk_survival_d3b';
+const PREV={xp:0,res:{wood:0,metal:5,crystal:1,food:5},gear:['Plasma Blaster','Iron Armor','Stone Knife','Metal Spear']};
+let S={xp:0,dur:{},res:{...PREV.res},gear:[...PREV.gear],day:L.day,done:{},mist:[],sc:{},seen:{},route:null,loaded:false};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.day===L.day){S=Object.assign(S,o)}}catch(e){}
+const $=id=>document.getElementById(id);
+const rank=()=>RANKS.filter(r=>S.xp>=r[0]).pop()[1];
+const dmg=()=>2+S.gear.reduce((a,g)=>a+(RECIPES.find(r=>r[0]===g)||[0,0,1])[2],0);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let ac;const click=()=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.06);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.07)}catch(e){}};
+const anim=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)};
+const SND=(()=>{const A=()=>ac=ac||new AudioContext();
+const nz=(t,d,f,q,g,type='bandpass')=>{const c=A(),b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),fl=c.createBiquadFilter(),v=c.createGain();s.buffer=b;fl.type=type;fl.frequency.value=f;fl.Q.value=q;v.gain.setValueAtTime(g,c.currentTime+t);v.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+d);s.connect(fl).connect(v).connect(c.destination);s.start(c.currentTime+t)};
+const tn=(t,d,f1,f2,g,type='sine')=>{const c=A(),o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,c.currentTime+t);o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t+d);v.gain.setValueAtTime(g,c.currentTime+t);v.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+d);o.connect(v).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.05)};
+const w=f=>{try{f()}catch(e){}};
+return{clash:()=>w(()=>{nz(0,.08,4000,1,.5,'highpass');[2140,3170,4420,5930,7300].forEach((f,i)=>tn(0,.7-i*.08,f,f*.99,.09))}),
+pain:()=>w(()=>{tn(0,.45,900,1700,.07,'sawtooth');tn(.05,.4,1300,620,.06,'square');nz(0,.4,2400,8,.25)}),
+strike:()=>w(()=>{tn(0,.25,1500,420,.08,'sawtooth');nz(0,.2,1600,2,.5);[520,790,1130].forEach(f=>tn(.04,.5,f,f*.97,.08,'triangle'))}),
+loot:()=>w(()=>{[660,880,1320].forEach((f,i)=>tn(i*.07,.25,f,f,.06,'triangle'))}),
+summon:()=>w(()=>{tn(0,1.4,320,950,.05,'sawtooth');tn(0,1.4,333,990,.05,'sawtooth');nz(.1,1.3,1800,4,.25);for(let i=0;i<12;i++)nz(.1+i*.09,.04,3200,3,.45)})}})();
+function hud(){const r=rank(),i=RANKS.findIndex(x=>x[1]===r),nx=RANKS[i+1];
+$('rank').textContent=r;$('xpt').textContent=S.xp+' XP'+(nx?' · '+nx[0]+' → '+nx[1]:'');
+$('xpb').style.width=(nx?(S.xp-RANKS[i][0])/(nx[0]-RANKS[i][0])*100:100)+'%';
+$('res').innerHTML=Object.entries(S.res).map(([k,v])=>`<span>${k}: <b style="font-size:17px">${v}</b></span>`).join('')+`<span>damage: <b style="font-size:17px">${dmg()}</b></span>`+(S.route?`<span>route: <b style="font-size:17px">${S.route}</b></span>`:'');
+$('gear').textContent='Gear: '+(S.gear.map(g=>g+' '+durOf(g)+'/'+DUR[g]).join(', ')||'none');save()}
+
+let cur=0,R=null,EP={i:null,t:null};
+const IDX=t=>L.st.findIndex(s=>s.t===t);
+const visible=j=>{const s=L.st[j];return s&&(!s.route||!S.route||s.route===S.route)};
+const isDone=j=>{const s=L.st[j];if(s.t==='task'||s.t==='boss')return !!S.done[s.id];if(s.t==='oral'||s.t==='written')return S.sc[s.id]!==undefined;if(s.t==='fork')return !!S.route;return !!S.seen[j]};
+const card=(h,b,c='')=>`<div class="card ${c}">${h?`<h2>${h}</h2>`:''}${b}</div>`;
+function mapView(){const nodes=L.st.map((s,j)=>j).filter(j=>!['story','map'].includes(L.st[j].t));
+const nextJ=nodes.find(j=>visible(j)&&!isDone(j));
+const nb=j=>{const s=L.st[j];return `<button data-a="go" data-j="${j}" class="node ${isDone(j)?'y':''} ${j===nextJ?'nx':''}">${s.icon} ${s.n}${isDone(j)?' ✓':''}</button>`};
+const fk=IDX('fork'),pre=nodes.filter(j=>j<=fk),post=nodes.filter(j=>j>fk&&!L.st[j].route);
+const lane=r=>`<div class="lane ${S.route&&S.route!==r?'lock':''}"><h3>${r==='river'?'🌊 River route':'🌲 Forest route'}</h3><div class="trail">${nodes.filter(j=>L.st[j].route===r).map(nb).join('<span class="ar">→</span>')}</div></div>`;
+const left=nodes.filter(j=>visible(j)&&!isDone(j)).length;
+return card(L.st[cur].h,`<p class="ru">Путь к дыму. Зелёные точки пройдены, оранжевая — следующая. Можно нажать любую точку. ${left?`Осталось точек: ${left}.`:'Все точки пройдены!'}</p><div class="trail">${pre.map(nb).join('<span class="ar">→</span>')}</div><div class="lanes">${lane('river')}${lane('forest')}</div><div class="trail">${post.map(nb).join('<span class="ar">→</span>')}</div>`)}
+function view(st){
+if(st.t==='story')return card('',`<p class="date">${L.date} · ${L.topic}</p><h1>${st.h}</h1>${st.html}`)+card('',`<p class="big">${st.zip}</p>`,'zip')+card('Load your Day 2 save',`<p class="ru">${S.loaded?'Код загружен: ресурсы и снаряжение на месте, опыт обнулён.':'Вставь код сохранения с Day 2 и нажми Load — ресурсы и снаряжение перейдут сюда. <b>Опыт в Day 3 начинается с нуля</b> — ранг надо заработать заново.'}</p><textarea id="imp" rows="3"></textarea><p><button data-a="imp">Load</button> <span id="impm" class="ru"></span></p>`)+card('Ranks',`<div class="grid">${RANKS.map(r=>`<div class="item ${S.xp>=r[0]?'done':''}"><h3>${r[1]}</h3>${r[0]} XP</div>`).join('')}</div>`);
+if(st.t==='map')return mapView();
+if(st.t==='rule')return card(st.h,st.html);
+if(st.t==='words')return card(st.h,`<p class="ru">${st.ru}</p><div class="grid">${L.words.map((w,j)=>`<button class="item wc" data-a="flip" data-j="${j}"><b id="w${j}">${w[0][0]+' _'.repeat(w[0].length-1)}</b><span style="font-size:22px;color:var(--cr)">${w[1]}</span><br><span class="ru">${w[2]}</span></button>`).join('')}</div>`);
+if(st.t==='engine')return card(st.h,`<p class="rule"><u>If</u> + <em>Present Simple</em>, … <u>will</u> + <em>V</em></p><p class="big">If it <b>rains</b>, we <b>will stay</b> in the cave.<br>We <b>will stay</b> in the cave if it <b>rains</b>. <span class="ru">(if в середине — без запятой)</span></p><div class="warn">❌ If it <s>will rain</s> — после <b>if</b> никогда не ставим will!</div><p class="ru" style="margin-top:12px">Это про реальное будущее: «если случится А, то будет Б».</p>`)+card('Questions and won\'t',`<p class="rule"><u>Question:</u> What <em>will</em> you do if…?</p><p class="big"><i>What will you do if it rains?</i> — <b>If it rains, I will stay at home.</b></p><p class="rule"><u>Yes/No:</u> <em>Will</em> you help me if…? — <b>Yes, I will. / No, I won't.</b></p><p class="big"><i>If we <b>don't</b> hurry, we <b>won't</b> find Lena.</i> <span class="ru">won't = will not</span></p>`)+card('Build your own future',`<p class="ru">Нажми условие слева и результат справа — получится предложение. Прочитай вслух. Смешные варианты тоже можно — но скажи, правда это или нет.</p><div class="eng"><div>${L.ifs.map((x,j)=>`<button data-a="ei" data-j="${j}" class="${EP.i===j?'sel':''}">${x}</button>`).join('')}</div><div>${L.thens.map((x,j)=>`<button data-a="et" data-j="${j}" class="${EP.t===j?'sel':''}">${x}</button>`).join('')}</div></div><div class="out" id="eo">${EP.i!==null&&EP.t!==null?`<span class="c">${L.ifs[EP.i]}</span> <span class="r">${L.thens[EP.t]}</span>`:'<span class="ru">…</span>'}</div>`);
+if(st.t==='fork'){const ch=S.route;return card(st.h,`<p class="ru">Два пути к дыму. Сначала скажи вслух, что будет на каждом пути: <b>"If I take the river route, I will…" / "If I take the forest route, I will…"</b> Потом выбери. Выбор нельзя отменить — на каждом пути свой монстр.</p><div class="fork"><div class="item ${ch==='river'?'done':''}"><img src="${IMG_BRIDGE}" alt="Wooden bridge over a river"><h3>🌊 River route</h3><p class="big">If you cross the old <b>bridge</b>, you will get there fast. But something lives in the <b>river</b>…</p><p class="ru">Задание: чинить мост (собрать предложения). Монстр: River Serpent.</p>${ch?'':`<button data-a="rt" data-v="river" class="go">Take the river route</button>`}</div><div class="item ${ch==='forest'?'done':''}"><img src="${IMG_FOREST}" alt="A misty swamp path with stepping stones"><h3>🌲 Forest route</h3><p class="big">If you take the forest <b>path</b>, you will stay dry. But the forest is full of <b>danger</b>…</p><p class="ru">Задание: камни через болото (выбрать верное предложение). Монстр: Thorn Stalker.</p>${ch?'':`<button data-a="rt" data-v="forest" class="go">Take the forest route</button>`}</div></div>${ch?`<p class="big" style="color:var(--ok)">Route chosen: ${ch}. Press Next.</p>`:''}`)}
+if(st.t==='task'||st.t==='boss'){if(S.done[st.id])return card(st.h,`<p class="big" style="color:var(--ok)">Completed. Press Next.</p>`);
+return (st.t==='boss'?card(st.h,`${st.pre||''}<p class="ru" id="sumh">${st.sub}</p><button data-a="sum" class="go" id="sumb">Summon the monster</button><div class="boss" id="mon" hidden><div style="position:relative;flex:none"><div id="sl"></div>${MON[st.svg]}</div><div style="flex:1 1 240px"><p class="mq" id="mq">${st.line}</p><div class="bar"><i id="hpb"></i></div><p id="hpt"></p><p class="ru">Твой урон: ${dmg()}. Монстр подстраивается под тебя: нужно <b>${hitsFor(st)}</b> ударов (каждые +3 урона убирают один, максимум −3). Твои баффы: ${S.gear.filter(g=>BUFF[g]).map(g=>BUFF[g][0]+' '+g).join(', ')||'нет'}.${st.line2?' На половине HP у него ломается броня — и он злится.':''}</p></div></div>`):card(st.h,`${st.pre||''}<p class="ru">${st.sub}</p>${st.audio?`<div class="radio"><button data-a="play" class="go" id="playb">▶ Play radio</button><div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="plays" class="ru"></span></div>`:''}`))+card('',`<div class="lives" id="lv"></div><div id="ab" class="abil"></div><div id="ta"></div>`,st.t==='boss'?'bt" hidden id="btc':'')}
+if(st.t==='craft')return card(st.h,`<p class="ru">Скрафть снаряжение. <b>Вещи ломаются</b>: у каждой своя прочность. Сломанную вещь можно скрафтить заново. У каждой вещи свой бафф. Урон: каждые +3 урона убирают один нужный удар у босса. Выбирай с умом — ресурсов на всё не хватит.</p><div class="grid" id="wb"></div>`)+card('',`<p class="big">${st.zip}</p>`,'zip');
+if(st.t==='oral'||st.t==='written'){const sc=S.sc[st.id];return card(st.h,`<p class="ru">${st.ru}</p><ol class="log">${st.lines.map(l=>`<li>${l}</li>`).join('')}</ol>${sc!==undefined?`<p class="big">Result: ${sc>0?'+'+sc+' XP':sc<0?sc+' XP (failed)':'0 XP'}</p>`:`<div class="opts"><button data-a="sc" data-v="-15" class="n">Failed −15 XP</button><button data-a="sc" data-v="5">Good +5 XP</button><button data-a="sc" data-v="10" class="y">Excellent +10 XP</button></div>`}`)}
+if(st.t==='end')return card(st.h,`<p class="big">Rank: <b class="tpl">${rank()}</b> · XP: <b>${S.xp}</b> · Damage: ${dmg()} · Route: ${S.route||'—'}</p><p class="big">Gear: ${S.gear.join(', ')||'none'}</p><p class="ru">Ошибок за урок: ${S.mist.length}. ${st.next}</p>`)+card('',`<p class="big">${st.zip}</p>`,'zip')+card('Save code',`<p class="ru">Нажми Copy и пришли этот текст Claude для следующего урока.</p><textarea id="exp" rows="6" readonly>${code()}</textarea><p><button data-a="cp" class="go">Copy save</button> <span id="cpm" class="ru"></span></p>`)}
+function code(){const sum=L.st.filter(s=>s.id&&visible(L.st.indexOf(s))).map(s=>s.id+':'+(s.t==='oral'||s.t==='written'?(S.sc[s.id]??'—'):(S.done[s.id]?'done':'—'))).join(', ');
+return `SURVIVAL SAVE | Day ${L.day} (${L.topic}) | ${L.date} | Route: ${S.route||'—'}\nRank: ${rank()} | XP: ${S.xp} | Res: ${Object.entries(S.res).map(e=>e.join(' ')).join(', ')}\nGear: ${S.gear.map(g=>g+' '+durOf(g)+'/'+DUR[g]).join(', ')||'none'}\nTasks: ${sum}\nMistakes (${S.mist.length}): ${S.mist.join(' ; ')||'none'}\nDATA:${btoa(unescape(encodeURIComponent(JSON.stringify({xp:S.xp,res:S.res,gear:S.gear,dur:S.dur,day:L.day}))))}`}
+function show(n){if(AU){AU.pause();stopFx()}cur=Math.max(0,Math.min(L.st.length-1,n));click();R=null;const st=L.st[cur];if(!['task','boss','oral','written','fork'].includes(st.t))S.seen[cur]=1;$('m').innerHTML=view(st);
+$('sj').value=cur;if(st.t==='task'&&!S.done[st.id])start(st);if(st.t==='craft')wb();hud();scrollTo(0,0)}
+function step(d){let n=cur+d;if(d>0&&L.st[cur].t==='fork'&&!S.route){const f=document.querySelector('.fork');anim(f,'hit');return}
+while(L.st[n]&&!visible(n))n+=d;if(L.st[n])show(n)}
+function wb(){$('wb').innerHTML=RECIPES.map(([n,c,b])=>{const has=S.gear.includes(n),ok=Object.entries(c).every(([r,v])=>S.res[r]>=v);
+const tier=b>=4?'legend':b>=3?'rare':'',bf=BUFF[n]||['',''];return `<div class="item ${has?'done':''} ${tier}"><h3>${bf[0]} ${n}</h3><p class="bf">${bf[1]}</p><p class="ru" style="font-size:15px;margin:0">Прочность ${DUR[n]} · ломается: ${WEAR[n]}</p>${has?`<div class="dur">${Array.from({length:DUR[n]},(_,k)=>`<i class="${k<durOf(n)?'':'x'}"></i>`).join('')}</div>`:''}<p class="ru">${Object.entries(c).map(([r,v])=>v+' '+r).join(' + ')}${b?' · +'+b+' damage':''}</p>${has?'<b style="color:var(--ok)">Crafted</b>':`<button data-a="cr" data-n="${n}" ${ok?'':'disabled class="off"'}>Craft</button>`}</div>`}).join('')}
+
+const ARMOR=['Wooden Shield','Iron Armor','Iron Helmet','Scale Shield'];
+const maxLv=st=>3+(st.t==='boss'?(has('Wooden Shield')?1:0)+(has('Iron Armor')?1:0):(has('Iron Helmet')?1:0));
+function start(st){let hp=st.t==='boss'?hitsFor(st)*dmg():0;if(hp&&has('Fire Bombs'))hp=Math.round(hp*.8);R={first:1,combo:0,stun:0,torch:has('Crystal Torch'),flare:has('Signal Flare'),hook:has('Climbing Hook'),st,i:0,lv:maxLv(st),ml:maxLv(st),xp:0,gain:{},hp,mhp:hp,line:[],sel:null,md:[],pl:0,brk:0,ch:[],co:[],open:false,bet:null};item()}
+function pre(){const st=R.st;if(st.vis==='bridge')return `<div class="planks">${st.items.map((x,k)=>`<i class="${k<R.pl?'ok':k<R.pl+R.brk&&k>=R.pl?'br':''}"></i>`).join('')}</div>`;
+if(st.vis==='chain')return R.ch.length?`<ul class="chain">${R.ch.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';return ''}
+function item(){itemC();abil()}
+function abil(){const a=$('ab');if(!a||!R)return;let h='';
+if(R.torch&&$('ta').querySelectorAll('[data-a=mc]:not(:disabled)').length>2)h+='<button data-a="torch">🔦 Crystal Torch: убрать неверный ответ</button>';
+if(R.st.t==='boss'&&R.flare)h+='<button data-a="flare">🔥 Signal Flare: оглушить босса</button>';
+if(R.stun)h+='<span class="ru" style="color:var(--cr)">💫 Босс оглушён — следующая ошибка без урона.</span>';a.innerHTML=h}
+function itemC(){const st=R.st,b=$('ta');$('lv').textContent='♥'.repeat(R.lv)+'♡'.repeat(R.ml-R.lv);
+if(st.t==='boss'){$('hpb').style.width=Math.max(0,R.hp)/R.mhp*100+'%';$('hpt').textContent='HP: '+Math.max(0,R.hp)+' / '+R.mhp;
+if(st.line2&&!R.p2&&R.hp>0&&R.hp<=R.mhp/2){R.p2=1;$('mq').innerHTML=st.line2;anim(document.body,'shk');SND.summon()}}
+if(R.i>=st.items.length||(st.t==='boss'&&R.hp<=0))return fin();
+const it=st.items[R.i],num=`<p class="ru">${R.i+1} / ${st.items.length}</p>`;
+if(st.vis==='crates'&&!R.open){b.innerHTML=num+`<p class="ru">Выбери ящик.</p><div class="crates">${st.items.map((x,k)=>`<button class="crate ${R.co.includes(k)?'off':''}" data-a="crate" data-j="${k}" ${R.co.includes(k)?'disabled':''}>${R.co.includes(k)?'opened':'📦 '+(k+1)}</button>`).join('')}</div>`;return}
+if((st.vis==='bet'||st.bet)&&!R.bet){b.innerHTML=num+`<p class="q">${it.s}</p><p class="ru">Насколько ты уверен? Выбери ставку — потом увидишь варианты.</p><div class="stake"><button data-a="bet" data-v="s">🛡 Safe: +5 / −10 XP</button><button data-a="bet" data-v="r" class="n">🔥 Risky: +15 / −20 XP</button></div>`;return}
+const P=pre();
+if(it.k==='mc'){R.oo=R.oo||shuf(it.o.map((x,j)=>j));b.innerHTML=P+num+`<p class="q">${it.s}</p><div class="opts ${st.vis==='stones'?'st':''}">${R.oo.map(j=>`<button data-a="mc" data-j="${j}">${st.vis==='stones'?'🪨 ':''}${it.o[j]}</button>`).join('')}</div><div class="fb" id="fb"></div>`}
+if(it.k==='tf')b.innerHTML=P+num+`<p class="ru">Это предложение верное?</p><p class="q">${it.s}</p><div class="opts"><button data-a="tf" data-j="1">Correct</button><button data-a="tf" data-j="0">Wrong</button></div><div class="fb" id="fb"></div>`;
+if(it.k==='err')b.innerHTML=P+num+`<p class="ru">Нажми на слово с ошибкой.</p><div class="opts">${it.s.split(' ').map((w,j)=>`<button data-a="err" data-j="${j}">${w}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+if(it.k==='build'){const ch=it.s.split('|');R.pool=R.pool||shuf(ch.map((c,j)=>j));b.innerHTML=P+num+`<p class="ru">Нажимай блоки по порядку.</p><div class="line">${R.line.map(j=>`<span>${ch[j]}</span>`).join(' ')}</div><div class="opts">${R.pool.map(j=>`<button data-a="bp" data-j="${j}" ${R.line.includes(j)?'disabled class="off"':''}>${ch[j]}</button>`).join('')}</div><p><button data-a="br">Reset</button> <button data-a="bc" class="go">Check</button></p><div class="fb" id="fb"></div>`}
+if(it.k==='match'){R.ro=R.ro||shuf(it.pairs.map((p,j)=>j));b.innerHTML=P+num+`<p class="ru">Нажми слово, потом перевод.</p><div class="cols"><div>${it.pairs.map((p,j)=>`<button data-a="ml" data-j="${j}" class="${R.md.includes(j)?'y':R.sel===j?'sel':''}" ${R.md.includes(j)?'disabled':''}>${p[0]}</button>`).join('')}</div><div>${R.ro.map(j=>`<button data-a="mr" data-j="${j}" class="${R.md.includes(j)?'y':''}" ${R.md.includes(j)?'disabled':''}>${it.pairs[j][1]}</button>`).join('')}</div></div><div class="fb" id="fb"></div>`}}
+const fbk=h=>{const f=$('fb');if(f)f.innerHTML=h};
+const plain=s=>s.replace(/<[^>]+>/g,'');
+function lock(){$('ta').querySelectorAll('[data-a]').forEach(x=>x.disabled=true)}
+function nextItem(ms){const r0=R;setTimeout(()=>{if(!R||R!==r0)return;R.i++;R.line=[];R.pool=null;R.ro=null;R.oo=null;R.md=[];R.sel=null;R.open=false;R.bet=null;item()},ms)}
+function gain(x,r,k){R.xp+=x;S.xp+=x;k=k||R.st.res;if(k&&r){S.res[k]+=r;R.gain[k]=(R.gain[k]||0)+r}hud()}
+function right(btn,extra){if(btn)btn.classList.add('y');lock();const st=R.st,it=st.items[R.i];
+const wx=has('Lena\'s Wrench')?2:0;
+if(st.t==='boss'){let d=dmg();const tg=[];if(R.first&&has('Metal Spear')){d*=2;tg.push('⚔️ first strike')}R.first=0;R.combo++;if(has('Bone Bow')&&R.combo%3===0){d*=2;tg.push('🏹 combo')}
+const cc=(has('Plasma Blaster')?.2:0)+(has('Crystal Sword')?.25:0);if(Math.random()<cc){d*=2;tg.push('⚡ CRITICAL')}if(has('Warden Breaker')&&st.id==='warden'){d*=2;tg.push('🤖 Breaker')}
+R.hp-=d;gain(10+wx,0);anim($('mon'),'hit');anim($('sl'),'go');SND.clash();setTimeout(SND.pain,180);fbk(`<span style="color:var(--ok)">Hit! −${d} HP · +${10+wx} XP</span> ${tg.map(t=>`<b style="color:var(--ac)">${t} ×2</b>`).join(' ')}`)}
+else{let k=st.res,n=1,x=5;
+if(st.vis==='crates'){k=RES[Math.floor(Math.random()*4)];n=Math.random()<.4?2:1;SND.loot()}
+if(st.vis==='bet'||st.bet)x=R.bet==='r'?15:5;x+=wx;
+if(st.vis==='bridge')R.pl++;
+if(st.vis==='chain')R.ch.push(it.full);
+gain(x,n,k);fbk(`<span style="color:var(--ok)">Correct! +${n} ${k} · +${x} XP</span>${extra||''}`);
+if(st.vis==='bridge'||st.vis==='chain'){const t=$('ta'),old=t.querySelector('.planks,.chain'),h=pre();if(old)old.outerHTML=h;else if(h)t.insertAdjacentHTML('afterbegin',h)}}
+nextItem(st.vis==='chain'?1500:1000)}
+function wrong(btn,it,txt){if(btn)btn.classList.add('n');lock();const st=R.st;if(st.t==='boss'){anim($('bs'),'lunge');anim($('fl'),'go');SND.strike()}
+R.combo=0;let note='';const stunned=st.t==='boss'&&R.stun;if(stunned){R.stun=0;note=' 🔥 The boss is stunned — no damage!'}else{R.lv--;if(st.t==='boss'){const a=['Iron Armor','Wooden Shield'].find(has);if(a)wear(a)}else wear('Iron Helmet');if(st.t==='boss'&&has('Scale Shield')){const r=Math.ceil(dmg()/2);R.hp-=r;wear('Scale Shield');note=` 🐍 Spikes: boss −${r} HP.`;$('hpb').style.width=Math.max(0,R.hp)/R.mhp*100+'%';$('hpt').textContent='HP: '+Math.max(0,R.hp)+' / '+R.mhp}}
+if(R.lv<=0&&R.hook&&st.t!=='boss'){R.hook=false;R.lv=1;wear('Climbing Hook');note+=' 🪝 Climbing Hook saved you! 1 life left.'}
+const pen=st.t==='boss'?(has('Thorn Whip')?12:15):(st.vis==='bet'||st.bet)&&R.bet==='r'?20:(has('Stone Knife')?8:10);S.xp=Math.max(0,S.xp-pen);S.mist.push(st.id+': '+plain(txt||it.s));
+if(st.vis==='bridge'){R.brk++;const p=$('ta').querySelector('.planks');if(p)p.outerHTML=pre()}hud();
+fbk(`<span style="color:var(--bad)">Wrong. ${stunned?'':'−1 life · '}−${pen} XP.</span><b style="color:var(--cr)">${note}</b> ${it.fix?`<b>${it.fix}</b> `:''}<span class="ru">${it.h||''}</span>`);
+$('lv').textContent='♥'.repeat(R.lv)+'♡'.repeat(R.ml-R.lv);abil();
+if(R.lv<=0){const r0=R;setTimeout(()=>{if(R===r0)die()},2200)}else nextItem(2600)}
+function die(){if(!R)return;if(R.st.t==='boss')endFight(R.st);const lost=R.xp+20;S.xp=Math.max(0,S.xp-lost);for(const k in R.gain)S.res[k]-=R.gain[k];hud();
+$('ta').innerHTML=`<div class="card dead"><h2>You have fallen</h2><p class="big">All lives lost. −${lost} XP. Resources from this task are lost.</p><button data-a="rs" class="go">Try again</button></div>`;$('lv').textContent=''}
+function fin(){const st=R.st;S.done[st.id]=1;let msg='Task complete!';
+if(st.t==='boss'){const b=R.hp<=0?25:10;S.xp+=b;msg=R.hp<=0?`${st.boss} is down! +${b} XP`:`${st.boss} has escaped. +${b} XP`}
+if(st.vis==='bridge')msg='The bridge is ready. You crossed the river!';
+const bon=[];if(has('Fishing Net')){S.res.food++;bon.push('🐟 +1 food')}if(has('Bamboo Raft')){S.res.wood++;bon.push('🛶 +1 wood')}if(st.t==='boss'&&R.hp<=0&&has('Iron Hammer')){S.res.metal+=2;bon.push('🔨 +2 metal')}if(bon.length)msg+=' '+bon.join(' · ')+'.';if(st.t==='boss')endFight(st);else['Fishing Net','Bamboo Raft','Lena\'s Wrench'].forEach(n=>wear(n));const ab=$('ab');if(ab)ab.innerHTML='';
+hud();$('ta').innerHTML=pre()+`<p class="big" style="color:var(--ok)">${msg} Press Next.</p>`;R=null}
+
+
+let AU=null,NZ=null;
+function playRadio(st){try{ac=ac||new AudioContext()}catch(e){}
+if(AU&&!AU.paused){AU.pause();stopFx();return}
+S.plays=S.plays||{};const n=(S.plays[st.id]||0)+1;S.plays[st.id]=n;if(n>2){S.xp=Math.max(0,S.xp-5);hud()}
+$('plays').textContent='Played: '+n+(n>2?' (−5 XP)':'');
+AU=new Audio(st.audio);try{const src=ac.createMediaElementSource(AU),hp=ac.createBiquadFilter(),lp=ac.createBiquadFilter(),g=ac.createGain();hp.type='highpass';hp.frequency.value=280;lp.type='lowpass';lp.frequency.value=3800;g.gain.value=1.4;src.connect(hp).connect(lp).connect(g).connect(ac.destination);
+const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(Math.random()<.002?1:.25);NZ=ac.createBufferSource();NZ.buffer=b;NZ.loop=true;const f=ac.createBiquadFilter(),ng=ac.createGain();f.type='bandpass';f.frequency.value=2500;ng.gain.value=.025;NZ.connect(f).connect(ng).connect(ac.destination);NZ.start()}catch(e){}
+$('wave').classList.add('on');$('playb').textContent='■ Stop';
+AU.onended=()=>stopFx();AU.play().catch(()=>stopFx());save()}
+function stopFx(){try{NZ&&NZ.stop()}catch(e){}NZ=null;const w=$('wave'),b=$('playb');if(w)w.classList.remove('on');if(b)b.textContent='▶ Play again'}
+$('m').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,j=+b.dataset.j,it=R&&R.st.items[R.i];
+if(a==='go')return show(j);
+if(a==='mc')j===it.a?right(b):(wrong(b,it),$('ta').querySelector(`[data-a=mc][data-j="${it.a}"]`).classList.add('y'));
+if(a==='tf')(j===it.ok)?right(b,it.fix?` <b>${it.fix}</b>`:''):wrong(b,it);
+if(a==='err')j===it.w?right(b,` <b>${it.fix}</b>`):(wrong(b,it),$('ta').querySelectorAll('[data-a=err]')[it.w].classList.add('y'));
+if(a==='bp'){R.line.push(j);item()}
+if(a==='br'){R.line=[];item()}
+if(a==='bc'){const ch=it.s.split('|');if(R.line.length<ch.length)return fbk('<span class="ru">Используй все блоки.</span>');
+R.line.every((x,k)=>x===k||ch[x]===ch[k])?right(null):wrong(null,{...it,fix:ch.join(' ')},R.line.map(x=>ch[x]).join(' '))}
+if(a==='ml'){R.sel=j;item()}
+if(a==='mr'){if(R.sel===null)return fbk('<span class="ru">Сначала нажми слово слева.</span>');
+if(j===R.sel){R.md.push(j);R.sel=null;R.xp+=2;S.xp+=2;hud();item();if(R.md.length===it.pairs.length){const k=R.st.res;S.res[k]+=it.r;R.gain[k]=(R.gain[k]||0)+it.r;hud();fbk(`<span style="color:var(--ok)">All matched! +${it.r} ${k}</span>`);nextItem(1200)}}
+else{R.sel=null;R.lv--;S.xp=Math.max(0,S.xp-7);hud();S.mist.push('words: '+it.pairs[j][1]);item();fbk('<span style="color:var(--bad)">Wrong pair. −1 life · −7 XP.</span>');if(R.lv<=0){const r0=R;setTimeout(()=>{if(R===r0)die()},1200)}}}
+if(a==='play')return playRadio(L.st[cur]);
+if(a==='torch'){const bs=[...$('ta').querySelectorAll('[data-a=mc]:not(:disabled)')].filter(x=>+x.dataset.j!==it.a);if(bs.length){const x=bs[Math.floor(Math.random()*bs.length)];x.disabled=true;x.classList.add('off')}R.torch=false;wear('Crystal Torch');return abil()}
+if(a==='flare'){R.flare=false;R.stun=1;wear('Signal Flare');anim($('mon'),'hit');SND.loot();return abil()}
+if(a==='crate'){R.co.push(j);R.open=true;SND.loot();item()}
+if(a==='bet'){R.bet=b.dataset.v;item()}
+if(a==='rs')start(L.st[cur]);
+if(a==='sum'){$('mon').hidden=false;$('btc').hidden=false;b.remove();anim(document.body,'shk');SND.summon();start(L.st[cur])}
+if(a==='flip'){const w=L.words[j],s=$('w'+j);s.textContent=s.dataset.f?w[0][0]+' _'.repeat(w[0].length-1):w[0];s.dataset.f=s.dataset.f?'':'1'}
+if(a==='ei'||a==='et'){if(a==='ei')EP.i=j;else EP.t=j;click();show(cur)}
+if(a==='rt'){S.route=b.dataset.v;hud();step(1)}
+if(a==='cr'){const r=RECIPES.find(x=>x[0]===b.dataset.n);for(const k in r[1])S.res[k]-=r[1][k];S.gear.push(r[0]);S.dur[r[0]]=DUR[r[0]];hud();wb()}
+if(a==='sc'){const v=+b.dataset.v,id=L.st[cur].id;S.sc[id]=v;S.xp=Math.max(0,S.xp+v);hud();show(cur)}
+if(a==='cp'){const t=$('exp');try{navigator.clipboard.writeText(t.value).then(()=>$('cpm').textContent='Copied!',()=>{t.select();$('cpm').textContent='Select all and copy (Ctrl+C).'})}catch(x){t.select();$('cpm').textContent='Select all and copy (Ctrl+C).'}}
+if(a==='imp'){try{const raw=$('imp').value,d=JSON.parse(decodeURIComponent(escape(atob(raw.slice(raw.indexOf('DATA:')+5).trim()))));S.xp=0;S.res=d.res;S.gear=d.gear;S.dur=d.dur||{};S.loaded=true;if(d.day!==L.day){S.done={};S.mist=[];S.sc={};S.seen={};S.route=null}hud();$('impm').textContent='Loaded: '+rank()+', '+S.xp+' XP'}catch(x){$('impm').textContent='Code not recognised.'}}});
+const fillSel=()=>{$('sj').innerHTML=L.st.map((x,j)=>`<option value="${j}">${j+1} · ${x.icon} ${x.n}${x.route?' ('+x.route+')':''}</option>`).join('')};fillSel();
+$('sj').onchange=e=>show(+e.target.value);
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('mapb').onclick=()=>show(IDX('map'));
+addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+show(0);
+}
+</script></body></html>

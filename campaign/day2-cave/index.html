@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survival Day 2 The Cave</title>
+<meta name="claude:search" content="Day 2 of a one-on-one English survival-game lesson: Past Continuous vs Past Simple with when and while. The student explores a cave, reads a lost survivor's diary, learns new words, recalls old and everyday words, reviews earlier grammar, crafts gear and fights two monsters, the Cave Shadow and the Bone Weaver. Progress is saved as a code.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1012;--p:#1a1b1f;--ln:#33343b;--ink:#ece8e1;--mut:#a29d95;--ac:#ff8a1f;--ok:#7fc66b;--bad:#e5534b;--cr:#5fd0e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at top,#1f1c22,var(--bg) 60%) fixed;color:var(--ink);font:18px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.hud b{font-family:Oswald,Impact,sans-serif;letter-spacing:.02em;margin:0 0 .4em;line-height:1.05}
+button{font:inherit;cursor:pointer;border-radius:8px;border:2px solid var(--ln);background:var(--p);color:var(--ink);padding:10px 18px;min-height:48px}
+button:hover:not(:disabled){border-color:var(--ac)}button:focus-visible{outline:3px solid var(--ac)}button:disabled{cursor:default}
+textarea{width:100%;font:15px/1.4 monospace;background:#0b0b0d;color:var(--ink);border:2px solid var(--ln);border-radius:8px;padding:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hud{position:sticky;top:0;z-index:5;background:#0b0b0dee;border-bottom:2px solid var(--ln);padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.hud b{font-size:22px;color:var(--ac);margin:0}
+.xp{flex:1 1 180px;height:14px;background:#26262b;border-radius:7px;overflow:hidden}.xp i{display:block;height:100%;background:linear-gradient(90deg,#c85a10,var(--ac));transition:width .4s}
+.res{display:flex;gap:8px;flex-wrap:wrap;font-size:15px}.res span{background:var(--p);border:1px solid var(--ln);border-radius:6px;padding:2px 9px}
+.gear{font-size:14px;color:var(--mut);flex-basis:100%}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 120px}
+.card{background:var(--p);border:2px solid var(--ln);border-radius:14px;padding:22px;margin-bottom:16px;animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(28px,4vw,40px);color:var(--ac)}h3{font-size:24px}
+.date{color:var(--mut);font-size:16px;margin:0}
+.big{font-size:clamp(21px,2.8vw,28px);line-height:1.4}
+.q{font-size:clamp(24px,3.4vw,34px);margin:8px 0 16px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.opts button{font-size:clamp(20px,2.6vw,26px);min-width:110px}
+.y{border-color:var(--ok)!important;background:#24361f!important}.n{border-color:var(--bad)!important;background:#3a1f1d!important}.off{opacity:.35}
+.fb{min-height:2.2em;margin-top:12px;font-size:20px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b0b0dee;border-top:2px solid var(--ln);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#sj{font:inherit;font-size:17px;background:var(--p);color:var(--ink);border:2px solid var(--ln);border-radius:8px;padding:8px 10px;min-height:48px;max-width:60vw;cursor:pointer}#sj:focus-visible{outline:3px solid var(--ac)}
+.go{background:var(--ac)!important;color:#1a0f05!important;border-color:var(--ac)!important;font-weight:700}
+.zip{border-left:6px solid var(--cr);color:#cdeff5;font-style:italic}
+.rule{font-size:clamp(26px,3.8vw,38px);font-family:Oswald,sans-serif;margin:.2em 0}.rule em{color:var(--ac);font-style:normal}.rule u{color:var(--cr);text-decoration:none}
+.ru{color:var(--mut);font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.item{background:#141518;border:2px solid var(--ln);border-radius:12px;padding:14px}.item.done{border-color:var(--ok)}
+.wc{text-align:left;min-height:120px}.wc b{font-family:Oswald,sans-serif;font-size:30px;display:block;color:var(--ac)}
+.lives{font-size:26px;color:var(--bad);letter-spacing:4px}
+.bar{height:24px;background:#26262b;border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--bad);transition:width .4s}
+.line{min-height:64px;border:2px dashed var(--ln);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:24px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols div{display:grid;gap:8px}.cols button{font-size:22px}
+.sel{border-color:var(--cr)!important}
+.boss{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.boss svg{width:min(330px,80vw);display:block;filter:drop-shadow(0 0 18px #a050ff30)}.mq{font-size:22px;font-style:italic;color:#ffb38a;border-left:5px solid var(--bad);padding-left:12px}
+#sl{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(135deg,transparent 46%,#fff 49%,#ffd9a0 50%,transparent 53%)}#sl.go{animation:sl .35s}@keyframes sl{0%{opacity:0;transform:translate(-30%,-30%)}40%{opacity:1}100%{opacity:0;transform:translate(30%,30%)}}
+#bs.lunge{animation:lg .45s}@keyframes lg{40%{transform:scale(1.25) translateY(18px)}}
+#fl{position:fixed;inset:0;background:#c0201a;opacity:0;pointer-events:none;z-index:9}#fl.go{animation:fl .5s}@keyframes fl{20%{opacity:.35}}
+body.shk{animation:sk .5s}@keyframes sk{20%,60%{transform:translate(-8px,4px)}40%,80%{transform:translate(8px,-4px)}}
+.hit{animation:sh .35s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+ol.log{font-size:clamp(20px,2.6vw,26px);line-height:1.8}.tpl{color:var(--ac)}
+.dead{border-color:var(--bad);text-align:center}.dead h2{color:var(--bad)}
+.pic{width:100%;max-height:300px;object-fit:cover;border-radius:10px;display:block;margin:6px 0 4px;border:2px solid var(--ln)}
+.cred{font-size:12px;color:#6f6a63;margin:0 0 10px}.cred a{color:inherit}
+.diary{background:#2a2419;border:2px solid #5a4a30;border-radius:10px;padding:16px 20px;font-family:Georgia,serif;font-size:clamp(20px,2.6vw,25px);color:#f1e3c4;line-height:1.55}
+.diary .gap{color:var(--ac);font-weight:700}
+.tl{font-family:Oswald,sans-serif;font-size:clamp(18px,2.4vw,24px);background:#141518;border-radius:10px;padding:14px;margin:10px 0;line-height:1.7}
+</style></head><body>
+<div class="hud"><b id="rank">Survivor</b><div class="xp"><i id="xpb"></i></div><span id="xpt"></span><div class="res" id="res"></div><div class="gear" id="gear"></div></div>
+<main id="m"></main><div id="fl"></div>
+<div class="nav"><button id="prev">Back</button><select id="sj" aria-label="Go to stage"></select><button id="next" class="go">Next</button></div>
+<script>
+{
+/* ================= MONSTERS ================= */
+const MON={
+shadow:`<svg viewBox="0 0 320 250" id="bs"><defs><radialGradient id="gs" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#2a1f38"/><stop offset=".7" stop-color="#0c0a12"/><stop offset="1" stop-color="#0c0a12" stop-opacity="0"/></radialGradient><filter id="gl"><feGaussianBlur stdDeviation="2.5"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="sm"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="26"/></filter></defs>
+<ellipse cx="160" cy="238" rx="120" ry="9" fill="#000" opacity=".6"/>
+<g filter="url(#sm)"><path d="M60 236 C40 180 52 120 80 86 C100 40 140 22 168 26 C214 30 250 64 262 112 C276 160 270 206 254 236 C230 222 214 240 196 226 C178 242 160 224 142 240 C124 222 106 242 90 226 C80 236 70 240 60 236Z" fill="url(#gs)"/></g>
+<g fill="none" stroke="#1d1626" stroke-width="10" stroke-linecap="round"><path d="M86 150 C50 150 30 176 18 214"/><path d="M234 150 C270 150 290 176 302 214"/></g>
+<g fill="#cfc6e0"><path d="M18 214 l-8 22 l14 -16Z"/><path d="M18 214 l4 24 l6 -20Z"/><path d="M302 214 l8 22 l-14 -16Z"/><path d="M302 214 l-4 24 l-6 -20Z"/></g>
+<g fill="#b77bff" filter="url(#gl)"><ellipse cx="130" cy="96" rx="11" ry="6"/><ellipse cx="190" cy="96" rx="11" ry="6"/><ellipse cx="160" cy="76" rx="7" ry="4"/><ellipse cx="108" cy="118" rx="5" ry="3"/><ellipse cx="212" cy="118" rx="5" ry="3"/><ellipse cx="146" cy="60" rx="4" ry="2.5"/><ellipse cx="176" cy="60" rx="4" ry="2.5"/></g>
+<g fill="#fff"><circle cx="130" cy="96" r="2.5"/><circle cx="190" cy="96" r="2.5"/></g>
+<path d="M118 140 Q160 176 202 140 Q160 156 118 140Z" fill="#050307"/><path d="M124 143 l6 10 l6 -8 l6 11 l6 -10 l6 12 l6 -12 l6 11 l6 -10 l6 10 l6 -8 l6 9" fill="none" stroke="#d9d2e6" stroke-width="2.5"/></svg>`,
+weaver:`<svg viewBox="0 0 320 250" id="bs"><defs><radialGradient id="gw" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#e8dfcc"/><stop offset="1" stop-color="#8f8470"/></radialGradient><filter id="gl"><feGaussianBlur stdDeviation="2.5"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g stroke="#ffffff22" stroke-width="1.5" fill="none"><path d="M160 0 V250 M0 40 L320 210 M320 40 L0 210"/><path d="M60 20 Q160 70 260 20 M30 110 Q160 150 290 110 M50 220 Q160 170 270 220"/></g>
+<ellipse cx="160" cy="240" rx="130" ry="8" fill="#000" opacity=".55"/>
+<g stroke="#d8ceb8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M128 120 L80 70 L28 110 L10 160"/><path d="M124 136 L70 112 L30 170 L22 228"/><path d="M128 152 L84 160 L62 214 L70 244"/><path d="M136 164 L116 196 L110 244"/><path d="M192 120 L240 70 L292 110 L310 160"/><path d="M196 136 L250 112 L290 170 L298 228"/><path d="M192 152 L236 160 L258 214 L250 244"/><path d="M184 164 L204 196 L210 244"/></g>
+<g fill="#8f8470"><circle cx="80" cy="70" r="7"/><circle cx="28" cy="110" r="6"/><circle cx="70" cy="112" r="7"/><circle cx="30" cy="170" r="6"/><circle cx="84" cy="160" r="6"/><circle cx="62" cy="214" r="6"/><circle cx="116" cy="196" r="6"/><circle cx="240" cy="70" r="7"/><circle cx="292" cy="110" r="6"/><circle cx="250" cy="112" r="7"/><circle cx="290" cy="170" r="6"/><circle cx="236" cy="160" r="6"/><circle cx="258" cy="214" r="6"/><circle cx="204" cy="196" r="6"/></g>
+<ellipse cx="160" cy="176" rx="46" ry="40" fill="#3b3428" stroke="#d8ceb8" stroke-width="3"/><path d="M130 160 Q160 150 190 160 M126 178 Q160 168 194 178 M132 196 Q160 188 188 196" stroke="#d8ceb8" stroke-width="3" fill="none"/>
+<path d="M118 120 Q118 78 160 74 Q202 78 202 120 Q202 150 182 158 L178 170 L142 170 L138 158 Q118 150 118 120Z" fill="url(#gw)" stroke="#5a5040" stroke-width="3"/>
+<g fill="#120a06"><path d="M130 112 Q144 100 154 116 Q144 128 130 112Z"/><path d="M190 112 Q176 100 166 116 Q176 128 190 112Z"/><path d="M154 132 L160 124 L166 132 L160 138Z"/></g>
+<g fill="#ff3b2b" filter="url(#gl)"><circle cx="142" cy="113" r="4.5"/><circle cx="178" cy="113" r="4.5"/><circle cx="150" cy="92" r="2.5"/><circle cx="170" cy="92" r="2.5"/><circle cx="160" cy="86" r="2.5"/></g>
+<g fill="#efe6d4" stroke="#5a5040" stroke-width="1.5"><path d="M144 158 L138 186 L150 166Z"/><path d="M176 158 L182 186 L170 166Z"/></g>
+<path d="M146 160 L174 160" stroke="#120a06" stroke-width="3"/></svg>`};
+
+/* ================= LESSON DATA ================= */
+const IMG_CAVE='img/cave.jpg';
+const IMG_DIARY='img/diary.jpg';
+const L={day:2,topic:'Past Continuous vs Past Simple',title:'The Cave',date:'Saturday, the nineteenth of December',
+words:[['diary','дневник','Lena was writing a diary.'],['survivor','выживший','She is a survivor, like us.'],['map','карта','I found a map on the wall.'],['bones','кости','There were old bones on the floor.'],['hide (hid)','прятаться (прятался)','I hid behind a rock.'],['scared','испуганный','I was scared of the dark.'],['tunnel','тоннель','We were walking in a long tunnel.'],['escape','сбежать, спастись','We must escape from the cave!']],
+st:[
+{t:'story',n:'Briefing',h:'Day 2: The Cave',html:`<img class="pic" src="${IMG_CAVE}" alt="Light coming into a dark cave"><p class="cred">Photo: Intricate Explorer / Unsplash</p><p class="big">Yesterday you found strange <b>footprints</b> near the <b>wreck</b>. This morning you followed them. They go into a dark <b>cave</b>…</p><p class="ru">Сегодня ты идёшь по следам в пещеру. Там кто-то уже был до тебя. Задача дня — найти, кто это, и выбраться живым. Тема: Past Continuous или Past Simple — когда что ставить. В пещере живут <b>два</b> монстра. 3 жизни на каждое задание. Ошибка: −1 жизнь и −5 XP (в бою с монстром −10 XP). Потерял все жизни — задание заново, XP за него сгорает и ещё −20 XP. Монстры подстраиваются под твоё оружие — легко не будет.</p>`,zip:`"Hi, warrior. I was sleeping when you woke me up. Rude. But OK — I hate caves, so you go first."`},
+{t:'words',n:'New words',h:'Scanner: new words',ru:'8 новых слов. Нажми на карточку — увидишь перевод. Прочитай пример вслух.'},
+{t:'task',n:'Memory check',id:'memory',h:'Memory check: Day 1 words',sub:'Слова с прошлого урока. Ты их помнишь? Соедини, потом закончи предложения. Правильно = дерево.',res:'wood',items:[
+{k:'match',pairs:[['wreck','обломки'],['storm','буря'],['shelter','укрытие'],['torch','фонарик'],['footprints','следы'],['rope','верёвка'],['cave','пещера'],['noise','шум']],r:2},
+{k:'mc',s:'I heard a strange ___ in the dark.',o:['noise','rope','shelter'],a:0,h:'noise — шум'},
+{k:'mc',s:'Tie the box with a ___.',o:['rope','storm','torch'],a:0,h:'rope — верёвка'},
+{k:'mc',s:'It was raining, so we built a ___.',o:['shelter','wreck','cave'],a:0,h:'shelter — укрытие'}]},
+{t:'task',n:'Black box replay',id:'replay',h:'Black box replay: your Day 1 mistakes',sub:'Чёрный ящик записал твои ошибки с прошлого урока. Исправь их сейчас — они больше не повторятся. Правильно = 1 металл.',res:'metal',items:[
+{k:'mc',s:'The engine ___ a strange noise.',o:['was making','was makeing','were making'],a:0,h:'make → making (e убираем); engine = it → was'},
+{k:'build',s:'Was|Zip|climbing|the rope|?'},
+{k:'mc',s:'Were you holding the rope? — Yes, I ___.',o:['was','were','did'],a:0,h:'I → was'},
+{k:'mc',s:'«шум» — это...',o:['noise','nose','storm'],a:0,h:'noise — шум (nose — нос!)'},
+{k:'mc',s:'The pilots ___ making soup.',o:['were','was','did'],a:0,h:'they → were'},
+{k:'build',s:'Were|you|sleeping|when|the ship|crashed|?'},
+{k:'tf',s:'Was Zip eating? — Yes, he was eating.',ok:0,fix:'Yes, he was.',h:'краткий ответ — без -ing'}]},
+{t:'rule',n:'Recipe 1',h:'Recipe 1: process or fact?',html:`<p class="rule"><u>Past Continuous</u> = <em>was/were + V-ing</em></p><p class="big">действие <b>в процессе</b>, длилось: <i>I was walking. They were sleeping.</i></p><p class="rule"><u>Past Simple</u> = <em>V2 / V-ed</em></p><p class="big">действие <b>закончилось</b>, произошло: <i>I walked. I found. I saw.</i></p><div class="tl">I was walking ━━━━━━━━━━━━━━━━━━━━━ (процесс)<br>I opened the door → I went in → I saw bones (шаги по порядку)</div><p class="ru">Цепочка действий по порядку — всегда Past Simple. «В 8 вечера я...» (точный момент) — Past Continuous.</p>`},
+{t:'task',n:'Wood',id:'wood',h:'Gather wood',sub:'Процесс или факт? Правильно = 1 дерево.',res:'wood',items:[
+{k:'mc',s:'At 10 pm yesterday I ___ TV.',o:['was watching','watched'],a:0,h:'точный момент → процесс → was + V-ing'},
+{k:'mc',s:'Yesterday I ___ to the shop and bought bread.',o:['went','was going'],a:0,h:'действия по порядку → Past Simple'},
+{k:'mc',s:'Lena ___ in the tunnel when she found the map.',o:['was walking','walked'],a:0,h:'длинное действие → was + V-ing'},
+{k:'mc',s:'She ___ the diary, closed it and left.',o:['wrote','was writing'],a:0,h:'цепочка действий → Past Simple'},
+{k:'mc',s:'While we ___, Zip ate all the food.',o:['were sleeping','slept'],a:0,h:'while + процесс'},
+{k:'mc',s:'The phone rang while I ___ a shower.',o:['was taking','took','were taking'],a:0,h:'I → was + taking'},
+{k:'mc',s:'Last summer we ___ to Almaty.',o:['went','were going'],a:0,h:'просто факт → Past Simple'}]},
+{t:'rule',n:'Recipe 2',h:'Recipe 2: when & while',html:`<p class="rule"><b>while</b> + <em>was/were + V-ing</em> (длинное)</p><p class="rule"><b>when</b> + <u>Past Simple</u> (короткое, перебило)</p><div class="tl">I was reading the diary ━━━━━━━━━━━━━━━━━<br>　　　　　　　　　　↑ <b>when</b> the torch went out</div><p class="big"><b>While</b> I was reading, the torch <b>went out</b>.<br>I was reading <b>when</b> the torch <b>went out</b>.</p><p class="ru">Смысл одинаковый. Если начинаешь с while/when — ставь запятую в середине.</p>`},
+{t:'task',n:'Metal',id:'metal',h:'Mine metal',sub:'Собери предложение из блоков. Правильно = 1 металл.',res:'metal',items:[
+{k:'build',s:'I|was reading|the diary|when|the torch|went out'},
+{k:'build',s:'While|Zip|was hiding,|I|found|the map'},
+{k:'build',s:'When|we|saw|the bones,|we|ran away'},
+{k:'build',s:'What|were you doing|when|the light|went out|?'},
+{k:'build',s:'They|weren\'t|looking|when|the survivor|escaped'}]},
+{t:'boss',n:'Boss 1',id:'boss1',svg:'shadow',boss:'The Cave Shadow',h:'Boss 1: the Cave Shadow',hits:6,sub:'Твой факел мигает и гаснет... В темноте открываются фиолетовые глаза. Правильный ответ — удар. Ошибка — тень бьёт тебя.',line:'"Light... I hate light. I was waiting in the dark for a long time. Now your torch is mine."',items:[
+{k:'mc',s:'I ___ in the tunnel when the torch went out.',o:['was walking','walked','were walking'],a:0,h:'длинное действие → was + V-ing'},
+{k:'mc',s:'When the torch went out, I ___.',o:['stopped','was stopping','stop'],a:0,h:'when + короткое → Past Simple'},
+{k:'err',s:'While we was hiding, it passed by.',w:2,fix:'While we were hiding, it passed by.',h:'we → were'},
+{k:'tf',s:'I was sleeping when Zip woke me up.',ok:1,h:'длинное + короткое — всё верно'},
+{k:'mc',s:'I\'m ___ of the dark.',o:['scared','tired','wet'],a:0,h:'scared — испуганный'},
+{k:'tf',s:'While she was reading, she was hearing a noise.',ok:0,fix:'While she was reading, she heard a noise.',h:'короткое действие → Past Simple'},
+{k:'mc',s:'A long way under the ground is called a ___.',o:['tunnel','map','diary'],a:0,h:'tunnel — тоннель'},
+{k:'mc',s:'What ___ you doing when it attacked?',o:['were','was','did'],a:0,h:'you → were'}]},
+{t:'task',n:'The diary',id:'diary',h:'Lena\'s diary',pre:`<img class="pic" src="${IMG_DIARY}" alt="Old books and a candle"><p class="cred">Photo: Jon Tyson / Unsplash</p><p class="big">Behind a rock you find an old <b>diary</b>. It belongs to <b>Lena</b> — an engineer from another ship. She is a <b>survivor</b>! The rain made some words unreadable. Fix them.</p>`,sub:'Выбери правильную форму. Правильно = 1 кристалл.',res:'crystal',items:[
+{k:'mc',s:'<span class="diary">Day 14. It <span class="gap">___</span> (rain) all morning.</span>',o:['was raining','rained raining','were raining'],a:0,h:'it → was + raining'},
+{k:'mc',s:'<span class="diary">I <span class="gap">___</span> (sit) by the fire when I heard a noise.</span>',o:['was sitting','sat','were sitting'],a:0,h:'длинное действие, которое прервали'},
+{k:'mc',s:'<span class="diary">I <span class="gap">___</span> (take) my torch and went into the tunnel.</span>',o:['took','was taking','taked'],a:0,h:'take → took (неправильный глагол)'},
+{k:'mc',s:'<span class="diary">While I <span class="gap">___</span> (walk), I found old bones.</span>',o:['was walking','walked','were walk'],a:0,h:'while + was + V-ing'},
+{k:'mc',s:'<span class="diary">I <span class="gap">___</span> (be) very scared.</span>',o:['was','were','am'],a:0,h:'I → was'},
+{k:'mc',s:'<span class="diary">When I looked up, something <span class="gap">___</span> (move) on the ceiling.</span>',o:['was moving','moved up','were moving'],a:0,h:'оно уже двигалось в тот момент → процесс'},
+{k:'mc',s:'<span class="diary">I <span class="gap">___</span> (run) back and hid behind a rock. They call it… the Iron Warden\'s pet.</span>',o:['ran','was running','runned'],a:0,h:'run → ran (неправильный глагол)'}]},
+{t:'task',n:'Torn pages',id:'pages',h:'Torn pages',sub:'Страницы дневника порвались. Нажимай куски по порядку, чтобы получилась история. Правильно = 1 кристалл.',res:'crystal',items:[
+{k:'build',s:'I was walking in the tunnel.|Suddenly my torch went out.|While I was looking for matches,|I heard a strange noise.'},
+{k:'build',s:'In the morning|I woke up early.|My friend was still sleeping,|so I went to the river alone.'},
+{k:'build',s:'I found a map on the wall.|While I was copying it,|something touched my back.|I screamed and ran.'}]},
+{t:'task',n:'Food',id:'food',h:'Zip\'s word check',sub:'Проверка новых слов. Соедини слово и перевод, потом закончи предложения. Правильно = еда.',res:'food',items:[
+{k:'match',pairs:[['diary','дневник'],['survivor','выживший'],['map','карта'],['bones','кости'],['hide','прятаться'],['scared','испуганный'],['tunnel','тоннель'],['escape','сбежать']],r:3},
+{k:'mc',s:'Lena is a ___ — she is still alive!',o:['survivor','map','tunnel'],a:0,h:'survivor — выживший'},
+{k:'mc',s:'Look at the ___. It shows the way out.',o:['map','diary','bones'],a:0,h:'map — карта'},
+{k:'mc',s:'I didn\'t want it to see me, so I ___ behind a rock.',o:['hid','escaped','scared'],a:0,h:'hide → hid'},
+{k:'mc',s:'We must ___ from this cave before night!',o:['escape','scared','bones'],a:0,h:'escape — сбежать'},
+{k:'mc',s:'She wrote everything in her ___.',o:['diary','tunnel','survivor'],a:0,h:'diary — дневник'}]},
+{t:'task',n:'Supply check',id:'basic',h:'Supply check: everyday words',sub:'Простые слова на каждый день. Правильно = 1 металл.',res:'metal',items:[
+{k:'match',pairs:[['hungry','голодный'],['tired','уставший'],['remember','помнить'],['forget','забывать'],['borrow','одолжить'],['early','рано'],['late','поздно'],['wet','мокрый']],r:2},
+{k:'mc',s:'I didn\'t eat all day. I\'m very ___.',o:['hungry','tired','wet'],a:0,h:'hungry — голодный'},
+{k:'mc',s:'Can I ___ your pen? I will give it back.',o:['borrow','forget','remember'],a:0,h:'borrow — взять на время'},
+{k:'mc',s:'The opposite of «remember» is...',o:['forget','finish','find'],a:0,h:'remember ↔ forget'},
+{k:'mc',s:'The lesson starts at 8. Don\'t be ___!',o:['late','early','wet'],a:0,h:'late — поздно, опоздавший'},
+{k:'mc',s:'«ключ» — это...',o:['key','door','window'],a:0,h:'key — ключ'},
+{k:'mc',s:'Which word is NOT a room?',o:['kitchen','bedroom','bathroom','pillow'],a:3,h:'pillow — подушка'},
+{k:'mc',s:'Which word is NOT a feeling?',o:['happy','angry','scared','table'],a:3,h:'table — стол'},
+{k:'mc',s:'I worked all day. Now I\'m ___.',o:['tired','early','hungry'],a:0,h:'tired — уставший'}]},
+{t:'task',n:'Old map',id:'review',h:'The old map: review',sub:'Карта Лены ведёт к выходу, но на ней старые задания. Повторяем прошлые темы. Правильно = 1 дерево.',res:'wood',items:[
+{k:'mc',s:'Lena ___ the map yesterday.',o:['found','finded','was find'],a:0,h:'find → found'},
+{k:'mc',s:'___ you see the bones? — Yes, I did.',o:['Did','Were','Have'],a:0,h:'вопрос в Past Simple → Did'},
+{k:'mc',s:'I have ___ been in a cave before.',o:['never','ever','yet'],a:0,h:'have never been — никогда не был'},
+{k:'mc',s:'This tunnel is ___ than the other one.',o:['darker','more dark','darkest'],a:0,h:'dark → darker'},
+{k:'mc',s:'There ___ some bones on the floor.',o:['are','is','be'],a:0,h:'bones — много → are'},
+{k:'mc',s:'You ___ go into the tunnel alone. It\'s dangerous!',o:['mustn\'t','must','can'],a:0,h:'mustn\'t — нельзя'},
+{k:'mc',s:'Look at those black clouds! It ___ rain.',o:['is going to','will be','going to'],a:0,h:'видим признаки → be going to'},
+{k:'err',s:'Zip don\'t like dark caves.',w:1,fix:'Zip doesn\'t like dark caves.',h:'he → doesn\'t'},
+{k:'mc',s:'Where ___ Lena now?',o:['is','does','do'],a:0,h:'Where is…?'}]},
+{t:'craft',n:'Workbench',h:'Workbench',zip:`"Craft fast. While you were reading, I was listening. Something big is walking on the ceiling. Click… click…"`},
+{t:'oral',n:'Oral mission',id:'oral',h:'Oral mission: radio report',ru:'Устно. Zip передаёт отчёт по рации — отвечай полными предложениями. Следи за Past Simple / Past Continuous. Учитель оценивает.',lines:['What were you doing yesterday at 6 pm?','What were you doing when your phone rang last time?','What was Lena doing when she heard the noise?','Tell me what happened in the tunnel. Use <b>when</b> and <b>while</b> (3 sentences).','Have you ever been scared of the dark? What happened?','Retell one page of Lena\'s diary in your own words.']},
+{t:'written',n:'Written mission',id:'written',h:'Written mission: survivor\'s log',ru:'Письменно, в тетради. Дата + 5 предложений + 4 новых слова с переводом.',lines:['<span class="tpl">Day 2.</span> In the morning I was ...','While I was walking in the tunnel, I ...','When I found the diary, ...','Lena was ... when she ...','I was scared / I wasn\'t scared because ...']},
+{t:'boss',n:'Boss 2',id:'boss2',svg:'weaver',boss:'The Bone Weaver',h:'Boss 2: the Bone Weaver',hits:11,sub:'Click… click… С потолка спускается паук из костей. Это его следы были на песке. Правильный ответ — удар. Ошибка — паук бьёт тебя.',line:'"Click… I was weaving my web when you came. The engineer escaped from me. You will not."',items:[
+{k:'mc',s:'I ___ the diary when the web fell on me.',o:['was reading','read','were reading'],a:0,h:'длинное действие → was + V-ing'},
+{k:'mc',s:'While the spider ___, we ran to the tunnel.',o:['was sleeping','slept','sleeping'],a:0,h:'while + was + V-ing'},
+{k:'err',s:'She was hide behind a rock when it came.',w:2,fix:'She was hiding behind a rock when it came.',h:'was + V-ing'},
+{k:'tf',s:'Lena was writing her diary when something moved.',ok:1,h:'длинное + короткое — верно'},
+{k:'mc',s:'___ Zip hiding when the spider came? — Yes, he ___.',o:['Was / was','Were / were','Did / did'],a:0,h:'he → was'},
+{k:'mc',s:'We found old ___ on the floor. Scary!',o:['bones','maps','diaries'],a:0,h:'bones — кости'},
+{k:'tf',s:'While I was walking, I was finding a map.',ok:0,fix:'While I was walking, I found a map.',h:'нашёл — короткое → Past Simple'},
+{k:'mc',s:'Lena wanted to ___ from the cave.',o:['escape','hide','scared'],a:0,h:'escape from — сбежать из'},
+{k:'mc',s:'They ___ (not / sleep) when the noise started.',o:['weren\'t sleeping','wasn\'t sleeping','didn\'t sleeping'],a:0,h:'they → weren\'t + V-ing'},
+{k:'mc',s:'Yesterday I ___ my keys at home.',o:['forgot','was forgetting','forget'],a:0,h:'forget → forgot'},
+{k:'err',s:'What was they doing at midnight?',w:1,fix:'What were they doing at midnight?',h:'they → were'},
+{k:'mc',s:'This spider is ___ than the Cave Shadow.',o:['bigger','more big','biggest'],a:0,h:'big → bigger'},
+{k:'mc',s:'Have you ___ seen a spider like this?',o:['ever','never','yet'],a:0,h:'вопрос → ever'},
+{k:'mc',s:'I was climbing the rope when it ___.',o:['broke','was breaking','breaked'],a:0,h:'break → broke'}]},
+{t:'end',n:'Debrief',h:'Day 2 complete',zip:`"While you were fighting, I was hiding. Teamwork! Lena is alive somewhere… and who is the Iron Warden?"`,next:'Day 3 — дым на горизонте. Куда ушла Лена?'}]};
+
+/* ================= ENGINE ================= */
+const RANKS=[[0,'Survivor'],[150,'Scout'],[300,'Warrior'],[500,'Champion'],[800,'Legend']];
+const RECIPES=[['Stone Knife',{wood:3},1],['Wooden Shield',{wood:3},1],['Metal Spear',{wood:2,metal:3},1],['Iron Armor',{metal:2,crystal:2},1],['Crystal Torch',{crystal:3},1],['Climbing Hook',{metal:2,wood:1},1],['Bone Bow',{wood:2,crystal:2},2],['Plasma Blaster',{crystal:2,metal:1,food:3},2]];
+const KEY='bk_survival_d2';
+const PREV={xp:440,res:{wood:0,metal:5,crystal:1,food:5},gear:['Plasma Blaster','Iron Armor','Stone Knife','Metal Spear']};
+let S={xp:PREV.xp,res:{...PREV.res},gear:[...PREV.gear],day:L.day,done:{},mist:[],sc:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.day===L.day&&o.xp>=PREV.xp)S=o}catch(e){}
+const $=id=>document.getElementById(id);
+const rank=()=>RANKS.filter(r=>S.xp>=r[0]).pop()[1];
+const dmg=()=>2+S.gear.reduce((a,g)=>a+(RECIPES.find(r=>r[0]===g)||[0,0,1])[2],0);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let ac;const click=()=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.06);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.07)}catch(e){}};
+const anim=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)};
+const SND=(()=>{const A=()=>ac=ac||new AudioContext();
+const nz=(t,d,f,q,g,type='bandpass')=>{const c=A(),b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),fl=c.createBiquadFilter(),v=c.createGain();s.buffer=b;fl.type=type;fl.frequency.value=f;fl.Q.value=q;v.gain.setValueAtTime(g,c.currentTime+t);v.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+d);s.connect(fl).connect(v).connect(c.destination);s.start(c.currentTime+t)};
+const tn=(t,d,f1,f2,g,type='sine')=>{const c=A(),o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,c.currentTime+t);o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t+d);v.gain.setValueAtTime(g,c.currentTime+t);v.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+d);o.connect(v).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.05)};
+const w=f=>{try{f()}catch(e){}};
+return{clash:()=>w(()=>{nz(0,.08,4000,1,.5,'highpass');[2140,3170,4420,5930,7300].forEach((f,i)=>tn(0,.7-i*.08,f,f*.99,.09))}),
+pain:()=>w(()=>{tn(0,.45,900,1700,.07,'sawtooth');tn(.05,.4,1300,620,.06,'square');nz(0,.4,2400,8,.25)}),
+strike:()=>w(()=>{tn(0,.25,1500,420,.08,'sawtooth');nz(0,.2,1600,2,.5);[520,790,1130].forEach(f=>tn(.04,.5,f,f*.97,.08,'triangle'))}),
+summon:()=>w(()=>{tn(0,1.4,320,950,.05,'sawtooth');tn(0,1.4,333,990,.05,'sawtooth');nz(.1,1.3,1800,4,.25);for(let i=0;i<12;i++)nz(.1+i*.09,.04,3200,3,.45)})}})();
+function hud(){const r=rank(),i=RANKS.findIndex(x=>x[1]===r),nx=RANKS[i+1];
+$('rank').textContent=r;$('xpt').textContent=S.xp+' XP'+(nx?' · '+nx[0]+' → '+nx[1]:'');
+$('xpb').style.width=(nx?(S.xp-RANKS[i][0])/(nx[0]-RANKS[i][0])*100:100)+'%';
+$('res').innerHTML=Object.entries(S.res).map(([k,v])=>`<span>${k}: <b style="font-size:17px">${v}</b></span>`).join('')+`<span>damage: <b style="font-size:17px">${dmg()}</b></span>`;
+$('gear').textContent='Gear: '+(S.gear.join(', ')||'none');save()}
+
+let cur=0,R=null;
+const card=(h,b,c='')=>`<div class="card ${c}">${h?`<h2>${h}</h2>`:''}${b}</div>`;
+function view(st){
+if(st.t==='story')return card('',`<p class="date">${L.date} · ${L.topic}</p><h1>${st.h}</h1>${st.html}`)+card('',`<p class="big">${st.zip}</p>`,'zip')+card('Ranks',`<div class="grid">${RANKS.map(r=>`<div class="item ${S.xp>=r[0]?'done':''}"><h3>${r[1]}</h3>${r[0]} XP</div>`).join('')}</div>`)+card('Load save',`<p class="ru">Прогресс Day 1 уже загружен: Warrior, 440 XP, снаряжение на месте. Поле ниже — только если нужно загрузить другой код.</p><textarea id="imp" rows="3"></textarea><p><button data-a="imp">Load</button> <span id="impm" class="ru"></span></p>`);
+if(st.t==='rule')return card(st.h,st.html);
+if(st.t==='words')return card(st.h,`<p class="ru">${st.ru}</p><div class="grid">${L.words.map((w,j)=>`<button class="item wc" data-a="flip" data-j="${j}"><b>${w[0]}</b><span id="w${j}" class="ru">${w[2]}</span></button>`).join('')}</div>`);
+if(st.t==='task'||st.t==='boss'){if(S.done[st.id])return card(st.h,`<p class="big" style="color:var(--ok)">Completed. Press Next.</p>`);
+return (st.t==='boss'?card(st.h,`<p class="ru" id="sumh">${st.sub}</p><button data-a="sum" class="go" id="sumb">Summon the monster</button><div class="boss" id="mon" hidden><div style="position:relative;flex:none"><div id="sl"></div>${MON[st.svg]}</div><div style="flex:1 1 240px"><p class="mq">${st.line}</p><div class="bar"><i id="hpb"></i></div><p id="hpt"></p><p class="ru">Твой урон: ${dmg()}. Монстр подстраивается под твоё оружие: его HP = ${st.hits} твоих ударов. Броня (Wooden Shield, Iron Armor) даёт +1 жизнь в бою.</p></div></div>`):card(st.h,`${st.pre||''}<p class="ru">${st.sub}</p>`))+card('',`<div class="lives" id="lv"></div><div id="ta"></div>`,st.t==='boss'?'bt" hidden id="btc':'')}
+if(st.t==='craft')return card(st.h,`<p class="ru">Скрафть снаряжение. Каждая вещь добавляет урон в бою. Вещи сохраняются навсегда. Новое сегодня: Climbing Hook и Bone Bow.</p><div class="grid" id="wb"></div>`)+card('',`<p class="big">${st.zip}</p>`,'zip');
+if(st.t==='oral'||st.t==='written'){const sc=S.sc[st.id];return card(st.h,`<p class="ru">${st.ru}</p><ol class="log">${st.lines.map(l=>`<li>${l}</li>`).join('')}</ol>${sc!==undefined?`<p class="big">Result: ${sc>0?'+'+sc+' XP':sc<0?sc+' XP (failed)':'0 XP'}</p>`:`<div class="opts"><button data-a="sc" data-v="-10" class="n">Failed −10 XP</button><button data-a="sc" data-v="10">Good +10 XP</button><button data-a="sc" data-v="20" class="y">Excellent +20 XP</button></div>`}`)}
+if(st.t==='end')return card(st.h,`<p class="big">Rank: <b class="tpl">${rank()}</b> · XP: <b>${S.xp}</b> · Damage: ${dmg()}</p><p class="big">Gear: ${S.gear.join(', ')||'none'}</p><p class="ru">Ошибок за урок: ${S.mist.length}. ${st.next}</p>`)+card('',`<p class="big">${st.zip}</p>`,'zip')+card('Save code',`<p class="ru">Нажми Copy и пришли этот текст Claude для следующего урока.</p><textarea id="exp" rows="6" readonly>${code()}</textarea><p><button data-a="cp" class="go">Copy save</button> <span id="cpm" class="ru"></span></p>`)}
+function code(){const sum=L.st.filter(s=>s.id).map(s=>s.id+':'+(s.t==='oral'||s.t==='written'?(S.sc[s.id]??'—'):(S.done[s.id]?'done':'—'))).join(', ');
+return `SURVIVAL SAVE | Day ${L.day} (${L.topic}) | ${L.date}\nRank: ${rank()} | XP: ${S.xp} | Res: ${Object.entries(S.res).map(e=>e.join(' ')).join(', ')}\nGear: ${S.gear.join(', ')||'none'}\nTasks: ${sum}\nMistakes (${S.mist.length}): ${S.mist.join(' ; ')||'none'}\nDATA:${btoa(unescape(encodeURIComponent(JSON.stringify({xp:S.xp,res:S.res,gear:S.gear,day:L.day}))))}`}
+function show(n){cur=Math.max(0,Math.min(L.st.length-1,n));click();R=null;const st=L.st[cur];$('m').innerHTML=view(st);
+$('sj').value=cur;if(st.t==='task'&&!S.done[st.id])start(st);if(st.t==='craft')wb();hud();scrollTo(0,0)}
+function wb(){$('wb').innerHTML=RECIPES.map(([n,c,b])=>{const has=S.gear.includes(n),ok=Object.entries(c).every(([r,v])=>S.res[r]>=v);
+return `<div class="item ${has?'done':''}"><h3>${n}</h3><p class="ru">${Object.entries(c).map(([r,v])=>v+' '+r).join(' + ')} · +${b} damage</p>${has?'<b style="color:var(--ok)">Crafted</b>':`<button data-a="cr" data-n="${n}" ${ok?'':'disabled class="off"'}>Craft</button>`}</div>`}).join('')}
+
+const ARMOR=['Wooden Shield','Iron Armor'];
+const maxLv=st=>3+(st.t==='boss'?S.gear.filter(g=>ARMOR.includes(g)).length:0);
+function start(st){const hp=st.t==='boss'?st.hits*dmg():0;R={st,i:0,lv:maxLv(st),ml:maxLv(st),xp:0,gain:{},hp,mhp:hp,line:[],sel:null,md:[]};item()}
+function item(){const st=R.st,b=$('ta');$('lv').textContent='♥'.repeat(R.lv)+'♡'.repeat(R.ml-R.lv);
+if(st.t==='boss'){$('hpb').style.width=Math.max(0,R.hp)/R.mhp*100+'%';$('hpt').textContent='HP: '+Math.max(0,R.hp)+' / '+R.mhp}
+if(R.i>=st.items.length||(st.t==='boss'&&R.hp<=0))return fin();
+const it=st.items[R.i],num=`<p class="ru">${R.i+1} / ${st.items.length}</p>`;
+if(it.k==='mc')b.innerHTML=num+`<p class="q">${it.s}</p><div class="opts">${it.o.map((x,j)=>`<button data-a="mc" data-j="${j}">${x}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+if(it.k==='tf')b.innerHTML=num+`<p class="ru">Это предложение верное?</p><p class="q">${it.s}</p><div class="opts"><button data-a="tf" data-j="1">Correct</button><button data-a="tf" data-j="0">Wrong</button></div><div class="fb" id="fb"></div>`;
+if(it.k==='err')b.innerHTML=num+`<p class="ru">Нажми на слово с ошибкой.</p><div class="opts">${it.s.split(' ').map((w,j)=>`<button data-a="err" data-j="${j}">${w}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+if(it.k==='build'){const ch=it.s.split('|');R.pool=R.pool||shuf(ch.map((c,j)=>j));b.innerHTML=num+`<p class="ru">Нажимай блоки по порядку.</p><div class="line">${R.line.map(j=>`<span>${ch[j]}</span>`).join('')}</div><div class="opts">${R.pool.map(j=>`<button data-a="bp" data-j="${j}" ${R.line.includes(j)?'disabled class="off"':''}>${ch[j]}</button>`).join('')}</div><p><button data-a="br">Reset</button> <button data-a="bc" class="go">Check</button></p><div class="fb" id="fb"></div>`}
+if(it.k==='match'){R.ro=R.ro||shuf(it.pairs.map((p,j)=>j));b.innerHTML=num+`<p class="ru">Нажми слово, потом перевод.</p><div class="cols"><div>${it.pairs.map((p,j)=>`<button data-a="ml" data-j="${j}" class="${R.md.includes(j)?'y':R.sel===j?'sel':''}" ${R.md.includes(j)?'disabled':''}>${p[0]}</button>`).join('')}</div><div>${R.ro.map(j=>`<button data-a="mr" data-j="${j}" class="${R.md.includes(j)?'y':''}" ${R.md.includes(j)?'disabled':''}>${it.pairs[j][1]}</button>`).join('')}</div></div><div class="fb" id="fb"></div>`}}
+const fbk=h=>{const f=$('fb');if(f)f.innerHTML=h};
+const plain=s=>s.replace(/<[^>]+>/g,'');
+function lock(){$('ta').querySelectorAll('[data-a]').forEach(x=>x.disabled=true)}
+function nextItem(ms){setTimeout(()=>{if(!R)return;R.i++;R.line=[];R.pool=null;R.ro=null;R.md=[];R.sel=null;item()},ms)}
+function gain(x,r){R.xp+=x;S.xp+=x;const k=R.st.res;if(k&&r){S.res[k]+=r;R.gain[k]=(R.gain[k]||0)+r}hud()}
+function right(btn,extra){if(btn)btn.classList.add('y');lock();
+if(R.st.t==='boss'){R.hp-=dmg();gain(10,0);anim($('mon'),'hit');anim($('sl'),'go');SND.clash();setTimeout(SND.pain,180);fbk(`<span style="color:var(--ok)">Hit! −${dmg()} HP · +10 XP</span>`)}
+else{gain(10,1);fbk(`<span style="color:var(--ok)">Correct! +1 ${R.st.res} · +10 XP</span>${extra||''}`)}nextItem(1000)}
+function wrong(btn,it,txt){if(btn)btn.classList.add('n');lock();if(R.st.t==='boss'){anim($('bs'),'lunge');anim($('fl'),'go');SND.strike()}R.lv--;const pen=R.st.t==='boss'?10:5;S.xp=Math.max(0,S.xp-pen);S.mist.push(R.st.id+': '+plain(txt||it.s));hud();
+fbk(`<span style="color:var(--bad)">Wrong. −1 life · −${pen} XP.</span> ${it.fix?`<b>${it.fix}</b> `:''}<span class="ru">${it.h||''}</span>`);
+$('lv').textContent='♥'.repeat(R.lv)+'♡'.repeat(R.ml-R.lv);
+if(R.lv<=0)setTimeout(die,2200);else nextItem(2600)}
+function die(){if(!R)return;const lost=R.xp+20;S.xp=Math.max(0,S.xp-lost);for(const k in R.gain)S.res[k]-=R.gain[k];hud();
+$('ta').innerHTML=`<div class="card dead"><h2>You have fallen</h2><p class="big">All lives lost. −${lost} XP. Resources from this task are lost.</p><button data-a="rs" class="go">Try again</button></div>`;$('lv').textContent=''}
+function fin(){const st=R.st;S.done[st.id]=1;let msg='Task complete!';
+if(st.t==='boss'){const b=R.hp<=0?50:20;S.xp+=b;msg=R.hp<=0?`${st.boss} is down! +${b} XP`:`${st.boss} has escaped into the dark. +${b} XP`}
+hud();$('ta').innerHTML=`<p class="big" style="color:var(--ok)">${msg} Press Next.</p>`;R=null}
+
+$('m').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,j=+b.dataset.j,it=R&&R.st.items[R.i];
+if(a==='mc')j===it.a?right(b):(wrong(b,it),$('ta').querySelectorAll('[data-a=mc]')[it.a].classList.add('y'));
+if(a==='tf')(j===it.ok)?right(b,it.fix?` <b>${it.fix}</b>`:''):wrong(b,it);
+if(a==='err')j===it.w?right(b,` <b>${it.fix}</b>`):(wrong(b,it),$('ta').querySelectorAll('[data-a=err]')[it.w].classList.add('y'));
+if(a==='bp'){R.line.push(j);item()}
+if(a==='br'){R.line=[];item()}
+if(a==='bc'){const ch=it.s.split('|');if(R.line.length<ch.length)return fbk('<span class="ru">Используй все блоки.</span>');
+R.line.every((x,k)=>x===k||ch[x]===ch[k])?right(null):wrong(null,{...it,fix:ch.join(' ')},R.line.map(x=>ch[x]).join(' '))}
+if(a==='ml'){R.sel=j;item()}
+if(a==='mr'){if(R.sel===null)return fbk('<span class="ru">Сначала нажми слово слева.</span>');
+if(j===R.sel){R.md.push(j);R.sel=null;R.xp+=5;S.xp+=5;hud();item();if(R.md.length===it.pairs.length){const k=R.st.res;S.res[k]+=it.r;R.gain[k]=(R.gain[k]||0)+it.r;hud();fbk(`<span style="color:var(--ok)">All matched! +${it.r} ${k}</span>`);nextItem(1200)}}
+else{R.sel=null;R.lv--;S.xp=Math.max(0,S.xp-5);hud();S.mist.push('words: '+it.pairs[j][1]);item();fbk('<span style="color:var(--bad)">Wrong pair. −1 life · −5 XP.</span>');if(R.lv<=0)setTimeout(die,1200)}}
+if(a==='rs')start(L.st[cur]);
+if(a==='sum'){$('mon').hidden=false;$('btc').hidden=false;b.remove();anim(document.body,'shk');SND.summon();start(L.st[cur])}
+if(a==='flip'){const w=L.words[j],s=$('w'+j);s.innerHTML=s.dataset.f?w[2]:`<b style="font-size:24px;color:var(--cr)">${w[1]}</b>`;s.dataset.f=s.dataset.f?'':'1'}
+if(a==='cr'){const r=RECIPES.find(x=>x[0]===b.dataset.n);for(const k in r[1])S.res[k]-=r[1][k];S.gear.push(r[0]);S.xp+=5;hud();wb()}
+if(a==='sc'){const v=+b.dataset.v,id=L.st[cur].id;S.sc[id]=v;S.xp=Math.max(0,S.xp+v);hud();show(cur)}
+if(a==='cp'){const t=$('exp');try{navigator.clipboard.writeText(t.value).then(()=>$('cpm').textContent='Copied!',()=>{t.select();$('cpm').textContent='Select all and copy (Ctrl+C).'})}catch(x){t.select();$('cpm').textContent='Select all and copy (Ctrl+C).'}}
+if(a==='imp'){try{const raw=$('imp').value,d=JSON.parse(decodeURIComponent(escape(atob(raw.slice(raw.indexOf('DATA:')+5).trim()))));S.xp=d.xp;S.res=d.res;S.gear=d.gear;if(d.day!==L.day){S.done={};S.mist=[];S.sc={}}hud();$('impm').textContent='Loaded: '+rank()+', '+S.xp+' XP'}catch(x){$('impm').textContent='Code not recognised.'}}});
+$('sj').innerHTML=L.st.map((x,j)=>`<option value="${j}">${j+1} / ${L.st.length} · ${x.n}</option>`).join('');$('sj').onchange=e=>show(+e.target.value);
+$('next').onclick=()=>show(cur+1);$('prev').onclick=()=>show(cur-1);
+addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+show(0);
+}
+</script></body></html>

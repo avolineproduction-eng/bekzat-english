@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survival Day 1 The Night of the Crash</title>
+<meta name="claude:search" content="A one-on-one English lesson styled as a survival game about the Past Continuous. The student learns new survival words, gathers wood, metal, crystals and food through varied tasks with three lives, crafts gear, does oral and written missions and fights a wreck monster. Progress can be copied as a save code and loaded next lesson.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14110e;--p:#1f1a15;--ln:#3a3128;--ink:#efe6d8;--mut:#a99a86;--ac:#ff8a1f;--ok:#7fc66b;--bad:#e5534b;--cr:#5fd0e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at top,#2a1d12,var(--bg) 60%) fixed;color:var(--ink);font:18px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.hud b{font-family:Oswald,Impact,sans-serif;letter-spacing:.02em;margin:0 0 .4em;line-height:1.05}
+button{font:inherit;cursor:pointer;border-radius:8px;border:2px solid var(--ln);background:var(--p);color:var(--ink);padding:10px 18px;min-height:48px}
+button:hover:not(:disabled){border-color:var(--ac)}button:focus-visible{outline:3px solid var(--ac)}button:disabled{cursor:default}
+textarea{width:100%;font:15px/1.4 monospace;background:#0e0b09;color:var(--ink);border:2px solid var(--ln);border-radius:8px;padding:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hud{position:sticky;top:0;z-index:5;background:#0e0b09ee;border-bottom:2px solid var(--ln);padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.hud b{font-size:22px;color:var(--ac);margin:0}
+.xp{flex:1 1 180px;height:14px;background:#2b241d;border-radius:7px;overflow:hidden}.xp i{display:block;height:100%;background:linear-gradient(90deg,#c85a10,var(--ac));transition:width .4s}
+.res{display:flex;gap:8px;flex-wrap:wrap;font-size:15px}.res span{background:var(--p);border:1px solid var(--ln);border-radius:6px;padding:2px 9px}
+.gear{font-size:14px;color:var(--mut);flex-basis:100%}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 120px}
+.card{background:var(--p);border:2px solid var(--ln);border-radius:14px;padding:22px;margin-bottom:16px;animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(28px,4vw,40px);color:var(--ac)}h3{font-size:24px}
+.date{color:var(--mut);font-size:16px;margin:0}
+.big{font-size:clamp(21px,2.8vw,28px);line-height:1.4}
+.q{font-size:clamp(24px,3.4vw,34px);margin:8px 0 16px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.opts button{font-size:clamp(20px,2.6vw,26px);min-width:110px}
+.y{border-color:var(--ok)!important;background:#24361f!important}.n{border-color:var(--bad)!important;background:#3a1f1d!important}.off{opacity:.35}
+.fb{min-height:2.2em;margin-top:12px;font-size:20px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0e0b09ee;border-top:2px solid var(--ln);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#sj{font:inherit;font-size:17px;background:var(--p);color:var(--ink);border:2px solid var(--ln);border-radius:8px;padding:8px 10px;min-height:48px;max-width:60vw;cursor:pointer}#sj:focus-visible{outline:3px solid var(--ac)}
+.go{background:var(--ac)!important;color:#1a0f05!important;border-color:var(--ac)!important;font-weight:700}
+.zip{border-left:6px solid var(--cr);color:#cdeff5;font-style:italic}
+.rule{font-size:clamp(26px,3.8vw,38px);font-family:Oswald,sans-serif;margin:.2em 0}.rule em{color:var(--ac);font-style:normal}
+.ru{color:var(--mut);font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.item{background:#191510;border:2px solid var(--ln);border-radius:12px;padding:14px}.item.done{border-color:var(--ok)}
+.wc{text-align:left;min-height:120px}.wc b{font-family:Oswald,sans-serif;font-size:30px;display:block;color:var(--ac)}
+.lives{font-size:26px;color:var(--bad);letter-spacing:4px}
+.bar{height:24px;background:#2b241d;border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--bad);transition:width .4s}
+.line{min-height:64px;border:2px dashed var(--ln);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:24px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols div{display:grid;gap:8px}.cols button{font-size:22px}
+.sel{border-color:var(--cr)!important}
+.boss{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.boss svg{width:min(330px,80vw);display:block;filter:drop-shadow(0 0 18px #ff5a1430)}.mq{font-size:22px;font-style:italic;color:#ffb38a;border-left:5px solid var(--bad);padding-left:12px}
+#sl{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(135deg,transparent 46%,#fff 49%,#ffd9a0 50%,transparent 53%)}#sl.go{animation:sl .35s}@keyframes sl{0%{opacity:0;transform:translate(-30%,-30%)}40%{opacity:1}100%{opacity:0;transform:translate(30%,30%)}}
+#bs.lunge{animation:lg .45s}@keyframes lg{40%{transform:scale(1.25) translateY(18px)}}
+#fl{position:fixed;inset:0;background:#c0201a;opacity:0;pointer-events:none;z-index:9}#fl.go{animation:fl .5s}@keyframes fl{20%{opacity:.35}}
+body.shk{animation:sk .5s}@keyframes sk{20%,60%{transform:translate(-8px,4px)}40%,80%{transform:translate(8px,-4px)}}
+.hit{animation:sh .35s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+ol.log{font-size:clamp(20px,2.6vw,26px);line-height:1.8}.tpl{color:var(--ac)}
+.dead{border-color:var(--bad);text-align:center}.dead h2{color:var(--bad)}
+</style>
+<div class="hud"><b id="rank">Survivor</b><div class="xp"><i id="xpb"></i></div><span id="xpt"></span><div class="res" id="res"></div><div class="gear" id="gear"></div></div>
+<main id="m"></main><div id="fl"></div>
+<div class="nav"><button id="prev">Back</button><select id="sj" aria-label="Go to stage"></select><button id="next" class="go">Next</button></div>
+<script>
+{
+/* ================= LESSON DATA (changes every lesson) ================= */
+const L={day:1,topic:'Past Continuous',title:'The Night of the Crash',date:'Saturday, the twelfth of December',
+words:[['wreck','обломки (корабля)','We were searching the wreck.'],['storm','буря, шторм','A storm was coming.'],['shelter','укрытие','We were building a shelter.'],['torch','фонарик, факел','I was holding a torch.'],['footprints','следы (ног)','We found strange footprints.'],['rope','верёвка','Zip was climbing a rope.'],['cave','пещера','We were sleeping in a cave.'],['noise','шум','I heard a loud noise.']],
+st:[
+{t:'story',n:'Briefing',h:'Day 1: The Night of the Crash',html:`<p class="big">Last night your ship crashed on a strange planet. You don't remember everything. The ship's <b>black box</b> recorded what everybody <b>was doing</b> at that moment.</p><p class="ru">Корабль разбился ночью. Задача дня — восстановить, что происходило в момент крушения, выжить и построить укрытие. За правильные ответы — ресурсы и XP. У тебя 3 жизни на каждое задание. Потерял все — задание начинается заново, XP за него сгорает, и ещё −20 XP.</p>`,zip:`"Hi, warrior. I'm Zip, your scout. When the ship crashed, I was eating your sandwich. Bad timing. Let's go."`,load:1},
+{t:'words',n:'New words',h:'Scanner: new words',ru:'Сканер нашёл 8 новых слов. Нажми на карточку — увидишь перевод. Прочитай пример вслух.'},
+{t:'rule',n:'Recipe 1',h:'Recipe 1: Past Continuous',html:`<p class="rule">I / he / she / it + <em>was</em> + V-ing</p><p class="rule">you / we / they + <em>were</em> + V-ing</p><p class="big">At 11 pm I <b>was sleeping</b>. Zip <b>was eating</b>.</p><p class="ru">Past Continuous = действие <b>длилось</b> в какой-то момент в прошлом. «Я спал (в процессе) в 11 вечера».</p><p class="ru">-ing: sleep → sleeping, make → making (e убираем), run → running (буква удваивается).</p>`},
+{t:'task',n:'Wood',id:'wood',h:'Gather wood',sub:'was или were? Правильный ответ = 1 дерево.',res:'wood',items:[
+{k:'mc',s:'I ___ sleeping when the ship crashed.',o:['was','were'],a:0,h:'I → was'},
+{k:'mc',s:'The pilots ___ talking.',o:['was','were'],a:1,h:'they → were'},
+{k:'mc',s:'Zip ___ eating a sandwich.',o:['was','were'],a:0,h:'he → was'},
+{k:'mc',s:'We ___ ___ (watch) a film.',o:['were watching','was watching','were watch'],a:0,h:'we → were + V-ing'},
+{k:'mc',s:'It ___ ___ (rain).',o:['was raining','were raining','was rainning'],a:0,h:'it → was; rain → raining'},
+{k:'mc',s:'The engine ___ ___ (make) a strange noise.',o:['was making','was makeing','were making'],a:0,h:'make → making (без e)'}]},
+{t:'rule',n:'Recipe 2',h:'Recipe 2: − and ?',html:`<p class="rule">− I <em>wasn't</em> sleeping. They <em>weren't</em> working.</p><p class="rule">? <em>Was</em> Zip sleeping? — Yes, he <em>was</em>. / No, he <em>wasn't</em>.</p><p class="rule">? What <em>were</em> you doing at 11 pm?</p><p class="ru">В вопросе was/were выходит вперёд. В кратком ответе — только was/were, без -ing.</p>`},
+{t:'task',n:'Metal',id:'metal',h:'Mine metal',sub:'Собери предложение из блоков. Правильно = 1 металл.',res:'metal',items:[
+{k:'build',s:'I|was|holding|a torch'},
+{k:'build',s:'We|weren\'t|sleeping|in the cave'},
+{k:'build',s:'Was|Zip|climbing|the rope|?'},
+{k:'build',s:'What|were|you|doing|at midnight|?'},
+{k:'build',s:'The storm|was|coming|from the north'}]},
+{t:'rule',n:'Recipe 3',h:'Recipe 3: long action + short action',html:`<p class="rule">I <em>was walking</em> (long) <b>when</b> I <em>saw</em> (short) footprints.</p><p class="rule"><b>While</b> we <em>were sleeping</em>, the storm <em>started</em>.</p><p class="big">━━━━━━━━ was walking ━━━━━━━━<br>　　　　　　　↑ saw (момент)</p><p class="ru"><b>while</b> + Past Continuous (длинное действие) · <b>when</b> + Past Simple (короткое, перебило).</p>`},
+{t:'task',n:'Crystals',id:'crystal',h:'Find crystals',sub:'Верно или ошибка? Найди ошибку в предложении. Правильно = 1 кристалл.',res:'crystal',items:[
+{k:'tf',s:'While I was sleeping, the storm started.',ok:1,h:'while + was sleeping, started — короткое'},
+{k:'tf',s:'I was walking when I was seeing footprints.',ok:0,fix:'I was walking when I saw footprints.',h:'when + короткое действие → Past Simple'},
+{k:'err',s:'They was building a shelter.',w:1,fix:'They were building a shelter.',h:'they → were'},
+{k:'err',s:'When the noise started, I was sleep.',w:6,fix:'When the noise started, I was sleeping.',h:'was + V-ing'},
+{k:'tf',s:'Were you holding the rope? — Yes, I were.',ok:0,fix:'Yes, I was.',h:'I → was'},
+{k:'err',s:'I was hold the rope when it broke.',w:2,fix:'I was holding the rope when it broke.',h:'was + V-ing'}]},
+{t:'task',n:'Food',id:'food',h:'Zip\'s word check',sub:'Проверка новых слов. Соедини слово и перевод, потом закончи предложения. Еда за каждое задание.',res:'food',items:[
+{k:'match',pairs:[['wreck','обломки'],['storm','буря'],['shelter','укрытие'],['torch','фонарик'],['footprints','следы'],['rope','верёвка'],['cave','пещера'],['noise','шум']],r:3},
+{k:'mc',s:'It\'s dark. I need a ___.',o:['torch','rope','storm'],a:0,h:'torch — фонарик'},
+{k:'mc',s:'We were sleeping in a dark ___.',o:['cave','noise','wreck'],a:0,h:'cave — пещера'},
+{k:'mc',s:'Somebody was here. Look at these ___!',o:['footprints','shelters','torches'],a:0,h:'footprints — следы'}]},
+{t:'task',n:'Supply check',id:'basic',h:'Supply check: basic words',sub:'Простые слова, которые нужны каждый день. Правильно = 1 металл.',res:'metal',items:[
+{k:'match',pairs:[['water','вода'],['money','деньги'],['ticket','билет'],['answer','отвечать'],['carry','нести'],['clean','чистый'],['far','далеко'],['finish','заканчивать']],r:2},
+{k:'mc',s:'«грязный» — это...',o:['dirty','empty','heavy'],a:0,h:'dirty — грязный'},
+{k:'mc',s:'«спрашивать» — это...',o:['ask','answer','say'],a:0,h:'ask — спрашивать'},
+{k:'mc',s:'Which word is NOT food?',o:['apple','rice','soup','spoon'],a:3,h:'spoon — ложка, это не еда'},
+{k:'mc',s:'The opposite of «fast» is...',o:['slow','short','soft'],a:0,h:'fast ↔ slow'},
+{k:'mc',s:'I need some ___ to buy food.',o:['money','water','ticket'],a:0,h:'money — деньги'},
+{k:'mc',s:'Can you ___ this heavy box?',o:['carry','finish','ask'],a:0,h:'carry — нести'},
+{k:'mc',s:'Which word is NOT about time?',o:['morning','evening','kitchen','night'],a:2,h:'kitchen — кухня, не время'}]},
+{t:'craft',n:'Workbench',h:'Workbench',zip:`"Craft something. I saw the thing in the wreck. It was eating metal. Our metal."`},
+{t:'oral',n:'Oral mission',id:'oral',h:'Oral mission: the black box',ru:'Устно. Zip задаёт вопросы — отвечай полным предложением в Past Continuous. Учитель оценивает.',lines:['What were you doing at 8 pm yesterday?','What was your mum doing when you came home?','Were you sleeping at midnight?','What were you doing when the lesson started?','Imagine the crash: what were you doing when the ship crashed?']},
+{t:'written',n:'Written mission',id:'written',h:'Written mission: survivor\'s log',ru:'Письменно, в тетради. Дата + 5 предложений + 4 новых слова с переводом.',lines:['<span class="tpl">Day 1.</span> At midnight I was ...','While I was ..., the storm ...','When the ship crashed, Zip was ...','I wasn\'t ...','Was the engine ...? Yes, it was. / No, it wasn\'t.']},
+{t:'boss',n:'Boss',id:'boss',h:'Boss: the Wreck Crawler',hp:24,sub:'Что-то шевелится в обломках корабля... Каждый правильный ответ — удар мечом. Ошибка — монстр бьёт тебя.',line:'"Metal... I was sleeping in this ship for a hundred years. You woke me. Now you are my metal."',items:[
+{k:'mc',s:'At 9 pm we ___ dinner.',o:['were having','was having','had having'],a:0,h:'we → were + V-ing'},
+{k:'err',s:'While I were climbing, the rope broke.',w:2,fix:'While I was climbing, the rope broke.',h:'I → was'},
+{k:'mc',s:'I ___ a torch when the light went out.',o:['was holding','held','were holding'],a:0,h:'длинное действие → was + V-ing'},
+{k:'tf',s:'When the storm started, we ran to the shelter.',ok:1,h:'два коротких действия подряд — Past Simple'},
+{k:'mc',s:'___ you sleeping when I called?',o:['Were','Was','Did'],a:0,h:'you → were'},
+{k:'mc',s:'A ___ is a safe place to sleep.',o:['shelter','noise','wreck'],a:0,h:'shelter — укрытие'},
+{k:'err',s:'She wasn\'t listen when he spoke.',w:2,fix:'She wasn\'t listening when he spoke.',h:'wasn\'t + V-ing'},
+{k:'mc',s:'He was running when he ___.',o:['fell','was falling','falls'],a:0,h:'when + короткое → Past Simple'},
+{k:'mc',s:'The ___ was so loud — I couldn\'t sleep.',o:['noise','cave','rope'],a:0,h:'noise — шум'},
+{k:'tf',s:'What was you doing at 7?',ok:0,fix:'What were you doing at 7?',h:'you → were'},
+{k:'mc',s:'We found a ___ of the old ship.',o:['wreck','storm','torch'],a:0,h:'wreck — обломки'},
+{k:'mc',s:'While Zip ___, I fixed the radio.',o:['was sleeping','slept sleeping','were sleeping'],a:0,h:'while + was + V-ing'}]},
+{t:'end',n:'Debrief',h:'Day 1 complete',zip:`"You were fighting. I was watching. Great teamwork. See you on Day 2."`,next:'Day 2 — новая территория и первый след Iron Warden.'}]};
+
+/* ================= ENGINE (same every lesson) ================= */
+const RANKS=[[0,'Survivor'],[150,'Scout'],[300,'Warrior'],[500,'Champion'],[800,'Legend']];
+const RECIPES=[['Stone Knife',{wood:3},1],['Wooden Shield',{wood:3},1],['Metal Spear',{wood:2,metal:3},1],['Iron Armor',{metal:2,crystal:2},1],['Crystal Torch',{crystal:3},1],['Plasma Blaster',{crystal:2,metal:1,food:3},2]];
+const KEY='bk_survival';
+let S={xp:0,res:{wood:0,metal:0,crystal:0,food:0},gear:[],day:L.day,done:{},mist:[],sc:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S=o.day===L.day?o:{...S,xp:o.xp,res:o.res,gear:o.gear}}catch(e){}
+const $=id=>document.getElementById(id);
+const rank=()=>RANKS.filter(r=>S.xp>=r[0]).pop()[1];
+const dmg=()=>2+S.gear.reduce((a,g)=>a+(RECIPES.find(r=>r[0]===g)||[0,0,1])[2],0);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let ac;const click=()=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.06);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.07)}catch(e){}};
+const anim=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)};
+const SND=(()=>{const A=()=>ac=ac||new AudioContext();
+const nz=(t,d,f,q,g,type='bandpass')=>{const c=A(),b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),fl=c.createBiquadFilter(),v=c.createGain();s.buffer=b;fl.type=type;fl.frequency.value=f;fl.Q.value=q;v.gain.setValueAtTime(g,c.currentTime+t);v.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+d);s.connect(fl).connect(v).connect(c.destination);s.start(c.currentTime+t)};
+const tn=(t,d,f1,f2,g,type='sine')=>{const c=A(),o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,c.currentTime+t);o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t+d);v.gain.setValueAtTime(g,c.currentTime+t);v.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+d);o.connect(v).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.05)};
+const w=f=>{try{f()}catch(e){}};
+return{clash:()=>w(()=>{nz(0,.08,4000,1,.5,'highpass');[2140,3170,4420,5930,7300].forEach((f,i)=>tn(0,.7-i*.08,f,f*.99,.09))}),
+pain:()=>w(()=>{tn(0,.45,900,1700,.07,'sawtooth');tn(.05,.4,1300,620,.06,'square');nz(0,.4,2400,8,.25)}),
+strike:()=>w(()=>{tn(0,.25,1500,420,.08,'sawtooth');nz(0,.2,1600,2,.5);[520,790,1130].forEach(f=>tn(.04,.5,f,f*.97,.08,'triangle'))}),
+summon:()=>w(()=>{tn(0,1.4,320,950,.05,'sawtooth');tn(0,1.4,333,990,.05,'sawtooth');nz(.1,1.3,1800,4,.25);for(let i=0;i<12;i++)nz(.1+i*.09,.04,3200,3,.45)})}})();
+function hud(){const r=rank(),i=RANKS.findIndex(x=>x[1]===r),nx=RANKS[i+1];
+$('rank').textContent=r;$('xpt').textContent=S.xp+' XP'+(nx?' · '+nx[0]+' → '+nx[1]:'');
+$('xpb').style.width=(nx?(S.xp-RANKS[i][0])/(nx[0]-RANKS[i][0])*100:100)+'%';
+$('res').innerHTML=Object.entries(S.res).map(([k,v])=>`<span>${k}: <b style="font-size:17px">${v}</b></span>`).join('')+`<span>damage: <b style="font-size:17px">${dmg()}</b></span>`;
+$('gear').textContent='Gear: '+(S.gear.join(', ')||'none');save()}
+
+let cur=0,R=null;
+const card=(h,b,c='')=>`<div class="card ${c}">${h?`<h2>${h}</h2>`:''}${b}</div>`;
+function view(st){
+if(st.t==='story')return card('',`<p class="date">${L.date} · ${L.topic}</p><h1>${st.h}</h1>${st.html}`)+card('',`<p class="big">${st.zip}</p>`,'zip')+card('Ranks',`<div class="grid">${RANKS.map(r=>`<div class="item ${S.xp>=r[0]?'done':''}"><h3>${r[1]}</h3>${r[0]} XP</div>`).join('')}</div>`)+card('Load save',`<p class="ru">Вставь код сохранения с прошлого урока (если открываешь на другом устройстве).</p><textarea id="imp" rows="3"></textarea><p><button data-a="imp">Load</button> <span id="impm" class="ru"></span></p>`);
+if(st.t==='rule')return card(st.h,st.html);
+if(st.t==='words')return card(st.h,`<p class="ru">${st.ru}</p><div class="grid">${L.words.map((w,j)=>`<button class="item wc" data-a="flip" data-j="${j}"><b>${w[0]}</b><span id="w${j}" class="ru">${w[2]}</span></button>`).join('')}</div>`);
+if(st.t==='task'||st.t==='boss'){if(S.done[st.id])return card(st.h,`<p class="big" style="color:var(--ok)">Completed. Press Next.</p>`);
+return (st.t==='boss'?card(st.h,`<p class="ru" id="sumh">${st.sub}</p><button data-a="sum" class="go" id="sumb">Summon the monster</button><div class="boss" id="mon" hidden><div style="position:relative;flex:none"><div id="sl"></div><svg viewBox="0 0 320 250" id="bs"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d342d"/><stop offset="1" stop-color="#0d0a08"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="2.5"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<ellipse cx="160" cy="236" rx="130" ry="10" fill="#000" opacity=".5"/>
+<g fill="#4a4038" stroke="#1a1410" stroke-width="2" stroke-linejoin="round"><path d="M112 120 L58 62 L64 58 L120 112Z"/><path d="M58 62 L14 150 L24 236 L30 150 L66 66Z"/><path d="M104 140 L40 118 L42 112 L108 132Z"/><path d="M40 118 L6 200 L12 244 L20 198 L46 120Z"/><path d="M110 165 L70 178 L72 186 L114 172Z"/><path d="M70 178 L60 244 L68 244 L78 182Z"/>
+<path d="M208 120 L262 62 L256 58 L200 112Z"/><path d="M262 62 L306 150 L296 236 L290 150 L254 66Z"/><path d="M216 140 L280 118 L278 112 L212 132Z"/><path d="M280 118 L314 200 L308 244 L300 198 L274 120Z"/><path d="M210 165 L250 178 L248 186 L206 172Z"/><path d="M250 178 L260 244 L252 244 L242 182Z"/></g>
+<path d="M92 150 L100 92 L128 62 L160 50 L192 62 L220 92 L228 150 L204 186 L160 196 L116 186Z" fill="url(#gb)" stroke="#6b5d50" stroke-width="3" stroke-linejoin="round"/>
+<path d="M128 62 L118 30 L138 58 M192 62 L204 26 L184 58 M160 50 L160 22 L168 50" fill="#5c5046" stroke="#1a1410" stroke-width="2"/>
+<path d="M100 104 L220 104 M96 130 L224 130" stroke="#1a1410" stroke-width="3"/><path d="M108 104 l10 -14 M212 104 l-10 -14 M140 130 l6 12 M180 130 l-6 12" stroke="#6b5d50" stroke-width="2"/>
+<g fill="#ff5a14" filter="url(#gl)"><path d="M118 116 L148 110 L146 118 Z"/><path d="M202 116 L172 110 L174 118 Z"/><path d="M150 92 L160 86 L170 92 L160 96Z"/><path d="M126 96 L138 94 L134 99Z"/><path d="M194 96 L182 94 L186 99Z"/></g>
+<path d="M120 152 L200 152 L188 182 L132 182Z" fill="#120806"/><path d="M122 152 L128 166 L134 152 L140 168 L146 152 L152 170 L158 152 L164 170 L170 152 L176 168 L182 152 L188 166 L198 152" fill="#cfc2b0"/><path d="M134 182 L140 170 L146 182 L152 168 L160 182 L168 168 L174 182 L180 170 L186 182" fill="#b8ab98"/>
+<path d="M124 156 Q160 174 196 156" stroke="#e5534b" stroke-width="2" fill="none" opacity=".7"/>
+<path d="M226 150 Q250 160 246 190" stroke="#2b241d" stroke-width="3" fill="none"/><circle cx="246" cy="192" r="3" fill="#5fd0e6" filter="url(#gl)"/></svg></div><div style="flex:1 1 240px"><p class="mq">${st.line}</p><div class="bar"><i id="hpb"></i></div><p id="hpt"></p><p class="ru">Твой урон: ${dmg()}</p></div></div>`):card(st.h,`<p class="ru">${st.sub}</p>`))+card('',`<div class="lives" id="lv"></div><div id="ta"></div>`,st.t==='boss'?'bt" hidden id="btc':'')}
+if(st.t==='craft')return card(st.h,`<p class="ru">Скрафть снаряжение. Каждая вещь добавляет урон в бою. Вещи сохраняются навсегда.</p><div class="grid" id="wb"></div>`)+card('',`<p class="big">${st.zip}</p>`,'zip');
+if(st.t==='oral'||st.t==='written'){const sc=S.sc[st.id];return card(st.h,`<p class="ru">${st.ru}</p><ol class="log">${st.lines.map(l=>`<li>${l}</li>`).join('')}</ol>${sc!==undefined?`<p class="big">Result: ${sc>0?'+'+sc+' XP':sc<0?sc+' XP (failed)':'0 XP'}</p>`:`<div class="opts"><button data-a="sc" data-v="-10" class="n">Failed −10 XP</button><button data-a="sc" data-v="10">Good +10 XP</button><button data-a="sc" data-v="20" class="y">Excellent +20 XP</button></div>`}`)}
+if(st.t==='end')return card(st.h,`<p class="big">Rank: <b class="tpl">${rank()}</b> · XP: <b>${S.xp}</b> · Damage: ${dmg()}</p><p class="big">Gear: ${S.gear.join(', ')||'none'}</p><p class="ru">Ошибок за урок: ${S.mist.length}. ${st.next}</p>`)+card('',`<p class="big">${st.zip}</p>`,'zip')+card('Save code',`<p class="ru">Нажми Copy и пришли этот текст Claude для следующего урока.</p><textarea id="exp" rows="6" readonly>${code()}</textarea><p><button data-a="cp" class="go">Copy save</button> <span id="cpm" class="ru"></span></p>`)}
+function code(){const sum=L.st.filter(s=>s.id).map(s=>s.id+':'+(s.t==='oral'||s.t==='written'?(S.sc[s.id]??'—'):(S.done[s.id]?'done':'—'))).join(', ');
+return `SURVIVAL SAVE | Day ${L.day} (${L.topic}) | ${L.date}\nRank: ${rank()} | XP: ${S.xp} | Res: ${Object.entries(S.res).map(e=>e.join(' ')).join(', ')}\nGear: ${S.gear.join(', ')||'none'}\nTasks: ${sum}\nMistakes (${S.mist.length}): ${S.mist.join(' ; ')||'none'}\nDATA:${btoa(unescape(encodeURIComponent(JSON.stringify({xp:S.xp,res:S.res,gear:S.gear,day:L.day}))))}`}
+function show(n){cur=Math.max(0,Math.min(L.st.length-1,n));click();R=null;const st=L.st[cur];$('m').innerHTML=view(st);
+$('sj').value=cur;if(st.t==='task'&&!S.done[st.id])start(st);if(st.t==='craft')wb();hud();scrollTo(0,0)}
+function wb(){$('wb').innerHTML=RECIPES.map(([n,c,b])=>{const has=S.gear.includes(n),ok=Object.entries(c).every(([r,v])=>S.res[r]>=v);
+return `<div class="item ${has?'done':''}"><h3>${n}</h3><p class="ru">${Object.entries(c).map(([r,v])=>v+' '+r).join(' + ')} · +${b} damage</p>${has?'<b style="color:var(--ok)">Crafted</b>':`<button data-a="cr" data-n="${n}" ${ok?'':'disabled class="off"'}>Craft</button>`}</div>`}).join('')}
+
+/* task runner: 3 lives; lose all → restart, task XP lost, −20 XP */
+function start(st){R={st,i:0,lv:3,xp:0,gain:{},hp:st.hp||0,line:[],sel:null,md:[]};item()}
+function item(){const st=R.st,b=$('ta');$('lv').textContent='♥'.repeat(R.lv)+'♡'.repeat(3-R.lv);
+if(st.t==='boss'){$('hpb').style.width=Math.max(0,R.hp)/st.hp*100+'%';$('hpt').textContent='HP: '+Math.max(0,R.hp)+' / '+st.hp}
+if(R.i>=st.items.length||(st.t==='boss'&&R.hp<=0))return fin();
+const it=st.items[R.i],num=`<p class="ru">${R.i+1} / ${st.items.length}</p>`;
+if(it.k==='mc')b.innerHTML=num+`<p class="q">${it.s}</p><div class="opts">${it.o.map((x,j)=>`<button data-a="mc" data-j="${j}">${x}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+if(it.k==='tf')b.innerHTML=num+`<p class="ru">Это предложение верное?</p><p class="q">${it.s}</p><div class="opts"><button data-a="tf" data-j="1">Correct</button><button data-a="tf" data-j="0">Wrong</button></div><div class="fb" id="fb"></div>`;
+if(it.k==='err')b.innerHTML=num+`<p class="ru">Нажми на слово с ошибкой.</p><div class="opts">${it.s.split(' ').map((w,j)=>`<button data-a="err" data-j="${j}">${w}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+if(it.k==='build'){const ch=it.s.split('|');R.pool=R.pool||shuf(ch.map((c,j)=>j));b.innerHTML=num+`<p class="ru">Нажимай блоки по порядку.</p><div class="line">${R.line.map(j=>`<span>${ch[j]}</span>`).join('')}</div><div class="opts">${R.pool.map(j=>`<button data-a="bp" data-j="${j}" ${R.line.includes(j)?'disabled class="off"':''}>${ch[j]}</button>`).join('')}</div><p><button data-a="br">Reset</button> <button data-a="bc" class="go">Check</button></p><div class="fb" id="fb"></div>`}
+if(it.k==='match'){R.ro=R.ro||shuf(it.pairs.map((p,j)=>j));b.innerHTML=num+`<p class="ru">Нажми слово, потом перевод.</p><div class="cols"><div>${it.pairs.map((p,j)=>`<button data-a="ml" data-j="${j}" class="${R.md.includes(j)?'y':R.sel===j?'sel':''}" ${R.md.includes(j)?'disabled':''}>${p[0]}</button>`).join('')}</div><div>${R.ro.map(j=>`<button data-a="mr" data-j="${j}" class="${R.md.includes(j)?'y':''}" ${R.md.includes(j)?'disabled':''}>${it.pairs[j][1]}</button>`).join('')}</div></div><div class="fb" id="fb"></div>`}}
+const fbk=h=>{const f=$('fb');if(f)f.innerHTML=h};
+function lock(){$('ta').querySelectorAll('[data-a]').forEach(x=>x.disabled=true)}
+function nextItem(ms){setTimeout(()=>{if(!R)return;R.i++;R.line=[];R.pool=null;R.ro=null;R.md=[];R.sel=null;item()},ms)}
+function gain(x,r){R.xp+=x;S.xp+=x;const k=R.st.res;if(k&&r){S.res[k]+=r;R.gain[k]=(R.gain[k]||0)+r}hud()}
+function right(btn,extra){if(btn)btn.classList.add('y');lock();
+if(R.st.t==='boss'){R.hp-=dmg();gain(10,0);anim($('mon'),'hit');anim($('sl'),'go');SND.clash();setTimeout(SND.pain,180);fbk(`<span style="color:var(--ok)">Hit! −${dmg()} HP · +10 XP</span>`)}
+else{gain(10,1);fbk(`<span style="color:var(--ok)">Correct! +1 ${R.st.res} · +10 XP</span>${extra||''}`)}nextItem(1000)}
+function wrong(btn,it,txt){if(btn)btn.classList.add('n');lock();if(R.st.t==='boss'){anim($('bs'),'lunge');anim($('fl'),'go');SND.strike()}R.lv--;S.mist.push(R.st.id+': '+(txt||it.s));save();
+fbk(`<span style="color:var(--bad)">Wrong. −1 life.</span> ${it.fix?`<b>${it.fix}</b> `:''}<span class="ru">${it.h||''}</span>`);
+$('lv').textContent='♥'.repeat(R.lv)+'♡'.repeat(3-R.lv);
+if(R.lv<=0)setTimeout(die,2200);else nextItem(2600)}
+function die(){if(!R)return;const lost=R.xp+20;S.xp=Math.max(0,S.xp-lost);for(const k in R.gain)S.res[k]-=R.gain[k];hud();
+$('ta').innerHTML=`<div class="card dead"><h2>You have fallen</h2><p class="big">All lives lost. −${lost} XP. Resources from this task are lost.</p><button data-a="rs" class="go">Try again</button></div>`;$('lv').textContent=''}
+function fin(){const st=R.st;S.done[st.id]=1;let msg='Task complete!';
+if(st.t==='boss'){const b=R.hp<=0?50:20;S.xp+=b;msg=R.hp<=0?`The Wreck Crawler is down! +${b} XP`:`The monster has escaped into the dark. +${b} XP`}
+hud();$('ta').innerHTML=`<p class="big" style="color:var(--ok)">${msg} Press Next.</p>`;R=null}
+
+$('m').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,j=+b.dataset.j,it=R&&R.st.items[R.i];
+if(a==='mc')j===it.a?right(b):(wrong(b,it),$('ta').querySelectorAll('[data-a=mc]')[it.a].classList.add('y'));
+if(a==='tf')(j===it.ok)?right(b,it.fix?` <b>${it.fix}</b>`:''):wrong(b,it);
+if(a==='err')j===it.w?right(b,` <b>${it.fix}</b>`):(wrong(b,it),$('ta').querySelectorAll('[data-a=err]')[it.w].classList.add('y'));
+if(a==='bp'){R.line.push(j);item()}
+if(a==='br'){R.line=[];item()}
+if(a==='bc'){const ch=it.s.split('|');if(R.line.length<ch.length)return fbk('<span class="ru">Используй все блоки.</span>');
+R.line.every((x,k)=>x===k||ch[x]===ch[k])?right(null):wrong(null,{...it,fix:ch.join(' ')},R.line.map(x=>ch[x]).join(' '))}
+if(a==='ml'){R.sel=j;item()}
+if(a==='mr'){if(R.sel===null)return fbk('<span class="ru">Сначала нажми слово слева.</span>');
+if(j===R.sel){R.md.push(j);R.sel=null;R.xp+=5;S.xp+=5;hud();item();if(R.md.length===it.pairs.length){S.res.food+=it.r;R.gain.food=(R.gain.food||0)+it.r;hud();fbk(`<span style="color:var(--ok)">All matched! +${it.r} food</span>`);nextItem(1200)}}
+else{R.sel=null;R.lv--;S.mist.push('words: '+it.pairs[j][1]);item();fbk('<span style="color:var(--bad)">Wrong pair. −1 life.</span>');if(R.lv<=0)setTimeout(die,1200)}}
+if(a==='rs')start(L.st[cur]);
+if(a==='sum'){$('mon').hidden=false;$('btc').hidden=false;b.remove();anim(document.body,'shk');SND.summon();start(L.st[cur])}
+if(a==='flip'){const w=L.words[j],s=$('w'+j);s.innerHTML=s.dataset.f?w[2]:`<b style="font-size:24px;color:var(--cr)">${w[1]}</b>`;s.dataset.f=s.dataset.f?'':'1'}
+if(a==='cr'){const r=RECIPES.find(x=>x[0]===b.dataset.n);for(const k in r[1])S.res[k]-=r[1][k];S.gear.push(r[0]);S.xp+=5;hud();wb()}
+if(a==='sc'){const v=+b.dataset.v,id=L.st[cur].id;S.sc[id]=v;S.xp=Math.max(0,S.xp+v);hud();show(cur)}
+if(a==='cp'){const t=$('exp');try{navigator.clipboard.writeText(t.value).then(()=>$('cpm').textContent='Copied!',()=>{t.select();$('cpm').textContent='Select all and copy (Ctrl+C).'})}catch(x){t.select();$('cpm').textContent='Select all and copy (Ctrl+C).'}}
+if(a==='imp'){try{const raw=$('imp').value,d=JSON.parse(decodeURIComponent(escape(atob(raw.slice(raw.indexOf('DATA:')+5).trim()))));S.xp=d.xp;S.res=d.res;S.gear=d.gear;if(d.day!==L.day){S.done={};S.mist=[];S.sc={}}hud();$('impm').textContent='Loaded: '+rank()+', '+S.xp+' XP'}catch(x){$('impm').textContent='Code not recognised.'}}});
+$('sj').innerHTML=L.st.map((x,j)=>`<option value="${j}">${j+1} / ${L.st.length} · ${x.n}</option>`).join('');$('sj').onchange=e=>show(+e.target.value);
+$('next').onclick=()=>show(cur+1);$('prev').onclick=()=>show(cur-1);
+addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+show(0);
+}
+</script></body></html>
