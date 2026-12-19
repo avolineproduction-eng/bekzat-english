@@ -24,3 +24,12 @@ Each day is a self-contained game site: open `index.html` in a browser. Progress
 - `campaign/`: lesson sites, one folder per day
 - `saves/`: save codes after each lesson
 - `homework/`: homework, review sheets, answer keys
+
+## Plan for Day 4 (The Radio)
+- Story start: Scrap Crawlers (the Iron Warden's small scavenger robots) raided the camp at night. Half of all resources are gone. Their tracks lead to the old plane, where the battery is. A swarm fight lets him win part of the loot back.
+- Strong resource nerf:
+  - resources only for a whole task: 2, or 3 with no mistakes; 0 if the task is failed;
+  - recipes about ×2 more expensive, rare items 10–15;
+  - backpack limit: 6 of each resource;
+  - crates: 1 resource, 30% chance the crate is empty;
+  - Fishing Net and Bamboo Raft give their bonus every second task.
